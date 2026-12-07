@@ -6,9 +6,17 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from pathlib import Path
 import os
+import time
+from threading import Lock
 
 BASE = Path(__file__).resolve().parent
 HTML_FILE = BASE / "obraz-dnya-pollinations-local.html"
+os.chdir(BASE)  # Serve the HTML file from the repository directory
+
+# Simple per-IP cooldown to reduce accidental API-credit abuse on a public site.
+_last_request = {}
+_rate_lock = Lock()
+COOLDOWN_SECONDS = 12
 
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
@@ -16,7 +24,21 @@ class Handler(SimpleHTTPRequestHandler):
         if parsed.path == "/":
             self.path = "/" + HTML_FILE.name
             return super().do_GET()
+        if parsed.path == "/healthz":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(b"ok")
+            return
         if parsed.path == "/api/image":
+            client_ip = self.client_address[0]
+            now = time.time()
+            with _rate_lock:
+                previous = _last_request.get(client_ip, 0)
+                if now - previous < COOLDOWN_SECONDS:
+                    self.send_error(429, "Please wait before generating another image")
+                    return
+                _last_request[client_ip] = now
             key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
             if not key:
                 self.send_error(503, "Set POLLINATIONS_API_KEY before starting the server")
@@ -57,7 +79,11 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     if not HTML_FILE.exists():
         raise SystemExit(f"Missing {HTML_FILE.name}")
-    if not os.environ.get("POLLINATIONS_API_KEY"):
-        raise SystemExit("Set POLLINATIONS_API_KEY to your NEW secret key before starting.")
-    print("Open http://127.0.0.1:8000")
-    ThreadingHTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+    host = "0.0.0.0"
+    port = int(os.environ.get("PORT", "8000"))
+    if not os.environ.get("POLLINATIONS_API_KEY", "").strip():
+        print("WARNING: POLLINATIONS_API_KEY is not set; the website will load, but image generation will return HTTP 503.", flush=True)
+    print(f"Starting web server on {host}:{port}", flush=True)
+    server = ThreadingHTTPServer((host, port), Handler)
+    print(f"Web server is listening on {host}:{port}", flush=True)
+    server.serve_forever()
