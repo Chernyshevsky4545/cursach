@@ -1,0 +1,2803 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Образ дня — реалістичний flat lay підбір одягу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F6;
+  --surf:#FFFFFF;
+  --ink:#17202B;
+  --mut:#556272;
+  --line:#D3DBE5;
+  --lv:#3B6FD8;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10151C;
+    --surf:#19212B;
+    --ink:#E9EEF4;
+    --mut:#9BA8B8;
+    --line:#2A3441;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10151C;
+  --surf:#19212B;
+  --ink:#E9EEF4;
+  --mut:#9BA8B8;
+  --line:#2A3441;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{
+  margin:0;
+  background:color-mix(in srgb,var(--lv) 9%,var(--bg));
+  color:var(--ink);
+  font:400 15.5px/1.55 Manrope,system-ui,-apple-system,sans-serif;
+  transition:background .45s ease;
+}
+.wrap{max-width:1220px;margin:0 auto;padding:20px 18px 56px}
+.hero{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+  background:color-mix(in srgb,var(--lv) 68%,#0E1217);
+  color:#fff;border-radius:28px;padding:28px clamp(20px,4vw,42px);margin-bottom:20px;
+  transition:background .45s ease;
+}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;width:100%;gap:16px;flex-wrap:wrap}
+.hero h1{font:700 clamp(32px,5.6vw,58px)/1.06 Unbounded,Manrope,sans-serif;margin:0 0 10px;letter-spacing:-.02em}
+.hero .sub{color:rgba(255,255,255,.9);margin:0;max-width:50ch}
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.saved-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.16);backdrop-filter:blur(8px);
+  color:#fff;border:1.5px solid rgba(255,255,255,.32);
+  border-radius:999px;padding:10px 18px;font:700 13.5px Manrope,sans-serif;
+  cursor:pointer;transition:background .2s,transform .15s;
+}
+.saved-pill:hover{background:rgba(255,255,255,.26)}
+.saved-pill .badge{
+  background:#fff;color:#17202B;border-radius:999px;
+  padding:1px 8px;font-size:12px;font-weight:800;
+}
+.ht{text-align:right;margin-left:auto}
+.ht span{display:block;font:700 clamp(42px,8vw,82px)/1 Unbounded,sans-serif}
+.ht small{font-size:14px;opacity:.9}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.grid>section:last-child{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}
+@media (max-width:880px){
+  .grid{grid-template-columns:1fr}
+  .grid>section:last-child{position:static}
+}
+
+.card{background:var(--surf);border-radius:26px;padding:24px;border:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
+h2{font:700 13px/1.3 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:22px 0 10px}
+h2:first-child{margin-top:0}
+
+.temp{display:flex;align-items:baseline;gap:8px;font:700 52px/1 Unbounded,sans-serif;color:var(--ink)}
+.temp small{font:600 15px Manrope,sans-serif;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--lv);margin:12px 0 4px;height:28px;cursor:pointer}
+.scale{display:flex;justify-content:space-between;color:var(--mut);font-size:12.5px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font:600 13.5px Manrope,sans-serif;color:var(--ink);background:transparent;
+  border:1.5px solid var(--line);border-radius:11px;padding:8px 13px;cursor:pointer;min-height:38px;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.chip:hover{border-color:var(--lv)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible,.scard:focus-visible,.saved-pill:focus-visible{outline:3px solid var(--lv);outline-offset:2px}
+
+.btn{
+  font:700 13.5px Manrope,sans-serif;border-radius:999px;padding:10px 18px;
+  border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:42px;
+  transition:opacity .2s,transform .15s;
+}
+.btn:hover{opacity:.9}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.accent{background:var(--lv);border-color:var(--lv);color:#fff}
+
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.msg{color:var(--mut);font-size:13.5px;min-height:20px;margin:8px 0 0}
+
+/* Автодоповнення міста */
+.city-wrap{position:relative;flex:1;min-width:190px}
+.city-wrap input{
+  width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surf);color:var(--ink);font:inherit;
+}
+.city-dd{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;
+  background:var(--surf);border:1.5px solid var(--line);border-radius:14px;
+  box-shadow:0 14px 32px rgba(15,23,34,.18);overflow:hidden;
+  max-height:260px;overflow-y:auto;
+}
+.city-dd[hidden]{display:none}
+.city-dd button{
+  display:flex;flex-direction:column;align-items:flex-start;width:100%;
+  padding:10px 14px;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);
+  background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;
+}
+.city-dd button:last-child{border-bottom:0}
+.city-dd button:hover,.city-dd button.active{background:color-mix(in srgb,var(--lv) 14%,var(--surf))}
+.city-dd b{font-size:14px;font-weight:700}
+.city-dd span{font-size:12px;color:var(--mut)}
+
+.styles{
+  display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;padding:4px 2px 12px;
+}
+.scard{
+  flex:0 0 148px;scroll-snap-align:start;text-align:left;font:inherit;color:var(--ink);
+  background:transparent;border:1.5px solid var(--line);border-radius:18px;padding:8px;
+  cursor:pointer;display:grid;gap:6px;align-content:start;transition:border-color .2s,box-shadow .2s;
+}
+.scard:hover{border-color:var(--lv)}
+.scard[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.scard .mini-wrap{
+  border-radius:12px;overflow:hidden;background:#E5E0D8;
+  aspect-ratio:4/3;display:block;
+}
+.scard canvas{display:block;width:100%;height:100%}
+.scard b{font-size:13.5px;line-height:1.2}
+.scard span{font-size:12px;color:var(--mut);line-height:1.3}
+
+.feels{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.feels b{font:700 34px/1 Unbounded,sans-serif;color:var(--ink)}
+.feels span{color:var(--mut);font-size:13.5px}
+
+.look{display:grid;grid-template-columns:minmax(260px,51%) 1fr;gap:18px;align-items:start}
+@media (max-width:600px){.look{grid-template-columns:1fr}}
+
+.fig{
+  background:color-mix(in srgb,var(--lv) 18%,var(--surf));
+  padding:10px;border-radius:22px;display:grid;gap:8px;
+}
+.canvas-box{
+  position:relative;border-radius:15px;overflow:hidden;
+  box-shadow:0 14px 34px rgba(15,23,34,.22);
+  aspect-ratio:4/5;background:#E2DDD5;
+}
+.canvas-box canvas,.canvas-box img{display:block;width:100%;height:100%;object-fit:cover}
+.canvas-box img{position:absolute;inset:0;opacity:0;transition:opacity .25s ease;z-index:2;background:#E2DDD5}
+.canvas-box img.loaded{opacity:1}
+.ai-loader{
+  position:absolute;top:10px;right:10px;z-index:3;
+  background:rgba(15,23,34,.72);backdrop-filter:blur(6px);
+  color:#fff;font:600 11.5px Manrope,sans-serif;
+  padding:5px 10px;border-radius:999px;
+  display:flex;align-items:center;gap:6px;
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.ai-loader.active{opacity:1}
+.ai-dot{width:7px;height:7px;border-radius:50%;background:#38BDF8;animation:pulseDot 1s infinite alternate}
+@keyframes pulseDot{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+.fig-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fig-tag{font-size:12px;color:var(--mut);font-weight:600}
+.reroll{
+  font:700 12.5px Manrope,sans-serif;padding:7px 12px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;
+}
+.reroll:hover{border-color:var(--lv)}
+
+dl{margin:0}
+.item{
+  border:0;background:color-mix(in srgb,var(--lv) 8%,var(--surf));
+  border-radius:14px;padding:10px 12px;margin-bottom:8px;
+  display:grid;grid-template-columns:30px 1fr;gap:0 11px;align-items:center;
+}
+.item:last-of-type{margin-bottom:0}
+.ic{width:28px;height:28px;color:var(--lv);grid-row:1/span 2}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.item dt{grid-column:2;grid-row:1;font-size:12px;color:var(--mut)}
+.item dd{grid-column:2;grid-row:2;margin:0;font-weight:700;font-size:14.5px}
+
+.notes{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.notes li{background:color-mix(in srgb,var(--lv) 11%,var(--surf));border-radius:12px;padding:10px 14px;font-size:14px}
+
+.saved{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.saved-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.saved-head h2{margin:0}
+.saved ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.saved li{
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;
+  background:color-mix(in srgb,var(--lv) 4%,var(--surf));
+}
+.saved li .s-info{cursor:pointer;flex:1}
+.saved li .s-info:hover b{color:var(--lv)}
+.saved li span{color:var(--mut)}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px;min-width:34px;min-height:34px}
+.x:hover{color:#DA5A2F}
+
+/* Модальне вікно збережених образів */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;background:rgba(10,15,24,.58);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.modal-backdrop[hidden]{display:none}
+.modal{
+  background:var(--surf);color:var(--ink);border:1px solid var(--line);
+  border-radius:24px;max-width:560px;width:100%;max-height:82vh;display:flex;flex-direction:column;
+  box-shadow:0 24px 60px rgba(0,0,0,.32);overflow:hidden;
+}
+.modal-hd{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px;border-bottom:1px solid var(--line);
+}
+.modal-hd h3{margin:0;font:700 18px Manrope,sans-serif}
+.modal-bd{padding:18px 22px;overflow-y:auto;display:grid;gap:10px}
+.modal-empty{text-align:center;color:var(--mut);padding:28px 12px}
+.saved-card{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;
+}
+.saved-card b{display:block;font-size:14.5px;margin-bottom:2px}
+.saved-card p{margin:0;font-size:13px;color:var(--mut)}
+.saved-card-btns{display:flex;gap:6px;align-items:center}
+.apply-btn{
+  font:700 12.5px Manrope,sans-serif;padding:7px 12px;border-radius:999px;
+  border:1.5px solid var(--lv);background:var(--lv);color:#fff;cursor:pointer;
+}
+
+.fc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.fc[hidden]{display:none}
+.fc button{font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:center;line-height:1.3}
+.fc button b{display:block;font-size:17px}
+.fc button span{font-size:12px;color:var(--mut)}
+
+details{margin-top:22px;font-size:14px;color:var(--mut)}
+summary{cursor:pointer;color:var(--ink);font-weight:700}
+code{background:color-mix(in srgb,var(--lv) 12%,var(--surf));padding:2px 6px;border-radius:6px;color:var(--ink)}
+
+@media print{
+  body{background:#fff}
+  .hero,section[aria-label="Параметри"],.row,details,.saved,.msg,.reroll,.modal-backdrop{display:none!important}
+  .grid{grid-template-columns:1fr}
+  .card{border:0;padding:0}
+  .fig,.item{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* === МОБІЛЬНА АДАПТАЦІЯ (ТЕЛЕФОНИ ТА ПЛАНШЕТИ) === */
+html, body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    padding: 12px 10px 44px;
+  }
+
+  .hero {
+    padding: 18px 16px;
+    border-radius: 20px;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(26px, 7.5vw, 34px);
+    margin-bottom: 6px;
+  }
+
+  .hero .sub {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .saved-pill {
+    padding: 8px 14px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  .ht {
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .ht span {
+    font-size: clamp(32px, 10vw, 46px);
+  }
+
+  .card {
+    padding: 15px 14px;
+    border-radius: 20px;
+  }
+
+  .temp {
+    font-size: 40px;
+  }
+
+  .chip {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .scard {
+    flex: 0 0 124px;
+  }
+
+  .look {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .look > .fig {
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  /* Блок міста та кнопок під параметрами */
+  .card .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .card .row > .city-wrap,
+  .card .row > input[type="text"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .card .row > .city-wrap input,
+  .card .row > input[type="text"] {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .card .row > .btn {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 10px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .fc {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .fc button {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+
+  .fc button b {
+    font-size: 15px;
+  }
+
+  .saved li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>Образ дня</h1>
+        <p class="sub">Підбір одягу за температурою, погодою та стилем із реалістичною студійною flat lay розкладкою.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="saved-pill" id="openSavedBtn" type="button" aria-label="Відкрити збережені образи">
+          <span>🔖 Збережені образи</span>
+          <span class="badge" id="savedCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="ht" aria-hidden="true"><span id="ht">5°C</span><small>відчувається як</small></div>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-label="Параметри">
+      <h2>Температура повітря</h2>
+      <div class="temp"><span id="tv">5</span>°C <small id="tl"></small></div>
+      <input id="t" type="range" min="-25" max="38" value="5" aria-label="Температура, °C">
+      <div class="scale"><span>−25°C</span><span>0°C</span><span>+38°C</span></div>
+
+      <h2>Погода</h2>
+      <div class="chips" id="cond"></div>
+
+      <h2>Додаткові фактори</h2>
+      <div class="chips" id="wind"></div>
+
+      <h2>Стиль — 22 напрямки (Drip, Gorpcore, Opium, Techwear та ін.)</h2>
+      <div class="styles" id="style"></div>
+
+      <h2>Крій посадки</h2>
+      <div class="chips" id="fit"></div>
+
+      <h2>Плани на день</h2>
+      <div class="chips" id="plans"></div>
+
+      <h2>Час на вулиці</h2>
+      <div class="chips" id="time"></div>
+
+      <h2>Чутливість до погоди</h2>
+      <div class="chips" id="sens"></div>
+
+      <div class="row" style="margin-top:20px">
+        <div class="city-wrap">
+          <input id="city" type="text" autocomplete="off" placeholder="Місто, напр. Київ, Львів, Берлін" aria-label="Місто">
+          <div class="city-dd" id="cityDd" hidden role="listbox"></div>
+        </div>
+        <button class="btn" id="cbtn" type="button">Знайти погоду</button>
+        <button class="btn ghost" id="geo" type="button">За геолокацією</button>
+        <button class="btn ghost" id="rnd" type="button">Випадковий образ</button>
+        <button class="btn ghost" id="rst" type="button">Скинути</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <div class="fc" id="fc" hidden></div>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <div class="feels">
+        <div><span>Відчувається як</span><br><b id="fv">5°C</b></div>
+        <span id="fl"></span>
+      </div>
+
+      <div class="look">
+        <div class="fig">
+          <div class="canvas-box">
+            <canvas id="flatlay" width="840" height="1050" aria-label="Схема розкладки одягу flat lay"></canvas>
+            <img id="aiPhoto" alt="Реалістичне фото flat lay образу" loading="eager">
+            <div class="ai-loader" id="aiLoader"><span class="ai-dot"></span><span>Генеруємо фото…</span></div>
+          </div>
+          <div class="fig-bar">
+            <span class="fig-tag" id="figMeta">Studio Flat Lay · Варіант #1</span>
+            <button class="reroll" id="reroll" type="button">🎲 Інша розкладка</button>
+          </div>
+        </div>
+        <dl id="out"></dl>
+      </div>
+
+      <ul class="notes" id="notes"></ul>
+
+      <div class="row" style="margin-top:18px">
+        <button class="btn accent" id="save" type="button">Зберегти образ</button>
+        <button class="btn ghost" id="openSavedBtn2" type="button">Збережені (<span id="savedCount2">0</span>)</button>
+        <button class="btn ghost" id="copy" type="button">Копіювати</button>
+        <button class="btn ghost" id="print" type="button">Друк / PDF</button>
+      </div>
+
+      <div class="saved" id="savedBox" hidden>
+        <div class="saved-head">
+          <h2>Швидкий список збережених</h2>
+        </div>
+        <ul id="saved"></ul>
+      </div>
+    </section>
+  </div>
+
+  <details>
+    <summary>Як працює реалістичний рендеринг одягу та розрахунок комфорту</summary>
+    <p>Температура за відчуттями обчислюється за формулою: <code>t − вітер (4) − дощ (2) + активне сонце (2) − час на вулиці (0–3) + чутливість (−2 / 0 / +2)</code>.</p>
+    <p><b>Реалістична текстура та крій одягу:</b> кожна річ будується з об'ємним світлотіньовим градієнтом, мікротекстурою тканини (важкий бавовняний фліс, селвідж-денім, рипстоп-нейлон, плащівка пуховика з об'ємними пуховими камерами, замша, матова шкіра), подвійними відстрочками, 3D-складками драпірування, металевими блискавками, заклепками та багатошаровими студійними тінями на фоні.</p>
+  </details>
+</div>
+
+<!-- Модальне вікно збережених образів -->
+<div class="modal-backdrop" id="savedModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-hd">
+      <h3 id="modalTitle">Збережені образи</h3>
+      <button class="x" id="closeModalBtn" type="button" aria-label="Закрити">×</button>
+    </div>
+    <div class="modal-bd" id="modalList"></div>
+  </div>
+</div>
+
+<script>
+const S = {
+  drip: {
+    top: ["Важке зіп-худі з вишивкою", "Щільне графічне худі 500 г/м²", "Бокс-футболка з великим принтом", "Джерсі або сітчаста футболка"],
+    bottom: ["Широкі джинси stacked з потертостями", "Джинси baggy з контрастною строчкою", "Вільні карго з ременями", "Баскетбольні шорти mesh"],
+    shoes: ["Масивні скейт-кросівки або Jordan 4", "Культові кросівки ретро-баскет", "Низькі шкіряні кросівки", "Дизайнерські слайди з високими шкарпетками"],
+    outer: ["Глянцевий об'ємний пуховик-дутик", "Шкіряна varsity-куртка", "Джинсова куртка оверсайз", "—"]
+  },
+  gorpcore: {
+    top: ["Флісовий пуловер на блискавці", "Технологічний лонгслів із терморегуляцією", "Футболка з вологовідведенням", "Легка нейлонова майка"],
+    bottom: ["Утеплені мембранні штани на утяжках", "Парашутні штани рипстоп", "Треккінгові штани-трансформери", "Нейлонові шорти-карго"],
+    shoes: ["Трейлові кросівки з Gore-Tex", "Хайкінгові кросівки з агресивним протектором", "Кросівки для трейлранінгу", "Треккінгові сандалі на стропах"],
+    outer: ["Мембранний пуховик із проклеєними швами", "Штормова куртка хардшелл 3L", "Ультралегкий анорак-вітрівка", "—"]
+  },
+  opium: {
+    top: ["Чорний в'язаний светр із рваними краями", "Лонгслів із готичним принтом", "Асиметрична чорна футболка", "Майка в рубчик дистрес"],
+    bottom: ["Широкі чорні джинси з масивною фурнітурою", "Шкіряні штани вільного крою", "Чорні парашутні штани з ланцюгами", "Подовжені чорні шорти-карго"],
+    shoes: ["Черевики на гіпертрофованій платформі", "Високі шкіряні кеди з масивним носком", "Масивні чорні дербі", "Шкіряні сандалі на товстій підошві"],
+    outer: ["Об'ємний чорний пуховик із високим коміром", "Шкіряна байкерська куртка оверсайз", "Довгий чорний плащ-накидка", "—"]
+  },
+  techwear: {
+    top: ["Термолонгслів та тактичний мідлеєр", "Асиметричний світшот із кишенями", "Функціональна футболка зі вставками", "Сітчастий топ із компресією"],
+    bottom: ["Артикульовані карго з водовідштовхуванням", "Тактичні джогери зі стропами", "Звужені штани рипстоп", "Технологічні шорти зі стропами"],
+    shoes: ["Високі кросівки на швидкій шнурівці", "Кросівки з неопреновим носком", "Футуристичні кросівки без шнурків", "Модульні сандалі"],
+    outer: ["Утеплена парка з магнітною планкою", "Куртка-трансформер зі слінгом", "Ультралегкий технічний жилет", "—"]
+  },
+  starboy: {
+    top: ["Чорна кашемірова водолазка", "Шовкова сорочка на два ґудзики", "Приталений лонгслів у рубчик", "Чорна приталена футболка"],
+    bottom: ["Прямі чорні вовняні штани", "Темні джинси прямого крою", "Класичні штани зі стрілками", "Шорти-бермуди зі стрілками"],
+    shoes: ["Шкіряні челсі на підборах", "Лаковані лофери", "Мінімалістичні шкіряні кеди", "Замшеві лофери"],
+    outer: ["Довге двобортне пальто або дублянка", "Шкіряний блейзер або бомбер", "Приталений жакет", "—"]
+  },
+  cleangirl: {
+    top: ["Молочний кашеміровий джемпер", "Базовий лонгслів у рубчик", "Щільна біла футболка", "Кроп-топ у рубчик"],
+    bottom: ["Широкі штани палаццо", "Прямі світлі джинси", "Трикотажні штани кльош", "Лляні шорти на високій талії"],
+    shoes: ["Утеплені замшеві мюлі", "Ретро-кросівки на тонкій підошві", "Білі шкіряні кеди", "Мінімалістичні сандалі"],
+    outer: ["Об'ємне пальто-халат", "Укорочений тренч", "Тонкий кардиган на плечі", "—"]
+  },
+  casual: {
+    top: ["Светр поверх термобілизни", "Худі з начосом", "Футболка та розстебнута сорочка", "Лляна футболка"],
+    bottom: ["Утеплені джинси", "Джинси прямого крою", "Бавовняні чіноси", "Лляні шорти"],
+    shoes: ["Утеплені черевики", "Кросівки", "Кеди", "Шкіряні сандалі"],
+    outer: ["Пухова куртка", "Бомбер", "Легка джинсовка", "—"]
+  },
+  street: {
+    top: ["Об'ємний светр", "Худі оверсайз", "Футболка оверсайз", "Бокс-футболка"],
+    bottom: ["Утеплені карго", "Широкі джинси", "Штани карго", "Шорти-баггі"],
+    shoes: ["Високі черевики", "Масивні кросівки", "Скейт-кеди", "Слайди зі шкарпетками"],
+    outer: ["Об'ємний пуховик", "Куртка-коуч", "Овершот", "—"]
+  },
+  oldmoney: {
+    top: ["Кашемірова водолазка", "Тонкий кашеміровий джемпер", "Лляна сорочка", "Шовкове поло"],
+    bottom: ["Кремові вовняні штани", "Бежеві чіноси", "Лляні штани", "Лляні бермуди"],
+    shoes: ["Замшеві лофери", "Шкіряні лофери", "Замшеві мокасини", "Замшеві еспадрильї"],
+    outer: ["Пальто з верблюжої вовни", "Кашеміровий кардиган", "Лляний блейзер", "—"]
+  },
+  y2k: {
+    top: ["Вкорочений светр", "Кроп-худі", "Приталений топ із принтом", "Топ-бандо"],
+    bottom: ["Широкі джинси на низькій посадці", "Карго з накладними кишенями", "Джинсова міні-спідниця", "Джинсові мікро-шорти"],
+    shoes: ["Черевики на платформі", "Масивні кросівки", "Кеди на платформі", "Мюлі на платформі"],
+    outer: ["Вкорочений глянцевий пуховик", "Кроп-куртка", "Нейлоновий бомбер", "—"]
+  },
+  minimal: {
+    top: ["Тонка мериносова водолазка", "Однотонний лонгслів", "Базова біла футболка", "Лляний топ"],
+    bottom: ["Прямі чорні штани", "Прямі джинси", "Світлі прямі штани", "Лляні шорти"],
+    shoes: ["Лаконічні черевики", "Білі шкіряні кеди", "Білі кеди", "Мінімалістичні сандалі"],
+    outer: ["Пряме пальто", "Однотонна куртка", "Тонкий кардиган", "—"]
+  },
+  sport: {
+    top: ["Термолонгслів та флісова кофта", "Спортивне худі", "Дихаюча футболка", "Спортивна майка"],
+    bottom: ["Утеплені джогери", "Джогери", "Тонкі спортивні штани", "Бігові шорти"],
+    shoes: ["Кросівки з мембраною", "Бігові кросівки", "Легкі кросівки", "Сітчасті кросівки"],
+    outer: ["Софтшелл-куртка на флісі", "Вітрівка", "Легка вітрівка", "—"]
+  },
+  classic: {
+    top: ["Вовняна водолазка", "Сорочка та пуловер", "Бавовняна сорочка", "Сорочка з коротким рукавом"],
+    bottom: ["Вовняні штани", "Класичні штани", "Легкі штани", "Лляні штани"],
+    shoes: ["Шкіряні челсі", "Дербі", "Лофери", "Мокасини"],
+    outer: ["Вовняне пальто", "Тренч", "Легкий піджак", "—"]
+  },
+  smart: {
+    top: ["Тонкий джемпер поверх сорочки", "Поло та кардиган", "Трикотажне поло", "Сорочка-поло"],
+    bottom: ["Вовняні чіноси", "Чіноси", "Бежеві чіноси", "Чінос-шорти"],
+    shoes: ["Замшеві дезерти", "Лофери", "Шкіряні кеди", "Замшеві мокасини"],
+    outer: ["Бушлат", "Блейзер", "Легкий блейзер", "—"]
+  },
+  outdoor: {
+    top: ["Фліс поверх термобілизни", "Флісовий лонгслів", "Футболка Quick-Dry", "Легка треккінгова футболка"],
+    bottom: ["Утеплені треккінгові штани", "Треккінгові штани", "Легкі похідні штани", "Треккінгові шорти"],
+    shoes: ["Треккінгові черевики", "Треккінгові кросівки", "Хайкінгові кросівки", "Треккінгові сандалі"],
+    outer: ["Мембранна куртка з утеплювачем", "Мембранна куртка", "Ультралегка вітрівка", "—"]
+  },
+  vintage: {
+    top: ["В'язаний светр із візерунком", "Фланелева сорочка в клітинку", "Футболка-рінгер", "Сорочка в стилі 70-х"],
+    bottom: ["Вельветові штани", "Джинси кльош", "Джинси з високою талією", "Джинсові шорти"],
+    shoes: ["Черевики на шнурівці", "Ретро-кеди", "Ретро-кросівки", "Шкіряні сандалі"],
+    outer: ["Дублянка", "Вінтажна джинсовка", "Вельветова куртка", "—"]
+  },
+  business: {
+    top: ["Сорочка під джемпер із мериноса", "Сорочка та тонкий жилет", "Ділова сорочка", "Легка сорочка"],
+    bottom: ["Вовняні костюмні штани", "Костюмні штани", "Тонкі костюмні штани", "Лляні костюмні штани"],
+    shoes: ["Шкіряні оксфорди", "Шкіряні дербі", "Шкіряні лофери", "Шкіряні мокасини"],
+    outer: ["Вовняне пальто та піджак", "Піджак і тренч", "Костюмний піджак", "—"]
+  },
+  athleisure: {
+    top: ["Худі на флісі", "Світшот", "Спортивний топ і футболка", "Бавовняна майка"],
+    bottom: ["Утеплені легінси", "Легінси з високою талією", "Легкі легінси", "Велосипедки"],
+    shoes: ["Утеплені кросівки", "Лайфстайл-кросівки", "Легкі кросівки", "Текстильні кросівки"],
+    outer: ["Пуховий бомбер", "Зіп-худі", "Легка олімпійка", "—"]
+  },
+  boho: {
+    top: ["Об'ємний в'язаний светр", "Вишита блуза", "Легка туніка", "Ажурний топ"],
+    bottom: ["Широкі вовняні штани", "Ярусна спідниця максі", "Легка спідниця максі", "Вільні лляні шорти"],
+    shoes: ["Замшеві козаки", "Замшеві ботильйони", "Плетені балетки", "Сандалі-гладіатори"],
+    outer: ["Вовняне пончо", "Замшева куртка", "Накидка-кімоно", "—"]
+  },
+  preppy: {
+    top: ["Сорочка та светр із V-вирізом", "Поло та джемпер на плечах", "Класичне поло", "Бавовняне поло"],
+    bottom: ["Вельветові чіноси", "Чіноси хакі", "Світлі чіноси", "Шорти-бермуди"],
+    shoes: ["Шкіряні дербі", "Топсайдери", "Топсайдери", "Еспадрильї"],
+    outer: ["Дафлкот", "Клубний блейзер", "Харрінгтон", "—"]
+  },
+  rock: {
+    top: ["Чорний светр і бандана", "Лонгслів із принтом", "Чорна футболка з принтом", "Чорна майка"],
+    bottom: ["Утеплені чорні джинси", "Чорні джинси", "Тонкі чорні джинси", "Чорні джинсові шорти"],
+    shoes: ["Високі берці", "Шкіряні берці", "Чорні кеди", "Чорні кеди"],
+    outer: ["Косуха з хутряним коміром", "Шкіряна косуха", "Джинсова жилетка", "—"]
+  },
+  romantic: {
+    top: ["Пухнастий светр з ангори", "Блуза з воланами", "Шовкова блуза", "Топ із мереживним оздобленням"],
+    bottom: ["Вовняна спідниця міді", "Плісирована спідниця", "Легка спідниця міді", "Легкі струмливі штани"],
+    shoes: ["Ботильйони на стійкому підборі", "Туфлі Мері Джейн", "Балетки", "Босоніжки"],
+    outer: ["Пальто пудрового відтінку", "Об'ємний кардиган", "Тонкий кардиган", "—"]
+  }
+};
+
+const LV = [
+  { n: "Холодно", c: "#3B6FD8" },
+  { n: "Прохолодно", c: "#1F8AA6" },
+  { n: "Тепло", c: "#B87A0A" },
+  { n: "Жарко", c: "#DA5A2F" }
+];
+
+const OPT = {
+  cond: [["sun", "☀️ Ясно"], ["cloud", "☁️ Хмарно"], ["rain", "🌧 Дощ"], ["snow", "❄️ Сніг"]],
+  wind: [["wind", "💨 Сильний вітер"], ["uv", "🕶 Активне сонце"]],
+  style: [
+    ["drip", "🔥 Drip"],
+    ["gorpcore", "🏔 Gorpcore"],
+    ["opium", "🖤 Opium / Dark"],
+    ["techwear", "⚡ Techwear"],
+    ["starboy", "✨ Starboy"],
+    ["cleangirl", "🤍 Clean Look"],
+    ["street", "Streetwear"],
+    ["y2k", "Y2K"],
+    ["oldmoney", "Old Money"],
+    ["casual", "Casual"],
+    ["minimal", "Minimal"],
+    ["athleisure", "Athleisure"],
+    ["sport", "Sport"],
+    ["classic", "Classic"],
+    ["smart", "Smart"],
+    ["outdoor", "Outdoor"],
+    ["vintage", "Vintage"],
+    ["business", "Business"],
+    ["boho", "Boho"],
+    ["preppy", "Preppy"],
+    ["rock", "Rock"],
+    ["romantic", "Romantic"]
+  ],
+  fit: [["regular", "Звичайний крій"], ["oversize", "Вільний / оверсайз"], ["slim", "Приталений"]],
+  plans: [["work", "Робота / навчання"], ["walk", "Прогулянка"], ["date", "Побачення"], ["gym", "Спортзал"], ["trip", "Поїздка"]],
+  time: [["0", "До години"], ["1", "Півдня"], ["3", "Весь день"]],
+  sens: [["cold", "🥶 Мерзну"], ["norm", "🙂 Нормально"], ["hot", "🥵 Спекотно"]]
+};
+
+const MULTI = { plans: 1, wind: 1 };
+
+const INFO = {
+  drip: ["Drip", "Хайпові худі, stacked-денім, дутики та масивні кросівки"],
+  gorpcore: ["Gorpcore", "Мембрани, фліс, рипстоп-карго та трейлові кросівки"],
+  opium: ["Opium / Dark", "Тотал-блек, масивні платформи, шкіра та авангардний крій"],
+  techwear: ["Techwear", "Функціональні стропи, водозахист і футуристичний силует"],
+  starboy: ["Starboy", "Приталений силует, темна шкіра, челсі та вечірній шик"],
+  cleangirl: ["Clean Look", "Світла палітра, охайні базові речі, кепка та ретро-кросівки"],
+  casual: ["Casual", "Джинси, худі, кросівки — комфорт на кожен день"],
+  sport: ["Sport", "Технологічні тканини, джогери та бігове взуття"],
+  classic: ["Classic", "Чіткий силует, пальто або тренч, шкіряне взуття"],
+  street: ["Streetwear", "Оверсайз, карго, масивні кросівки та яскраві акценти"],
+  minimal: ["Minimal", "Чисті лінії, монохром і базові силуети"],
+  smart: ["Smart", "Баланс класики й розслабленості: поло, чіноси, блейзер"],
+  outdoor: ["Outdoor", "Фліс, мембрана та треккінгове спорядження"],
+  vintage: ["Vintage", "Вельвет, клітинка, ретро-денім і фактурний трикотаж"],
+  business: ["Business", "Діловий дрес-код: костюмні штани, сорочка, оксфорди"],
+  athleisure: ["Athleisure", "Спортивний комфорт у міському середовищі"],
+  boho: ["Boho", "Вільні форми, етнічні візерунки, замша та фактура"],
+  preppy: ["Preppy", "Естетика кампусу: поло, чіноси, джемпер із V-вирізом"],
+  rock: ["Rock", "Чорний денім, шкіряна косуха та грубі берці"],
+  romantic: ["Romantic", "М'які силуети, світлі пудрові тони й делікатна фактура"],
+  oldmoney: ["Old Money", "Кашемір, льон, кремово-бежева гама та тиха розкіш"],
+  y2k: ["Y2K", "Естетика 2000-х: яскраві акценти, нейлон, денім і платформи"]
+};
+
+const STYLE_PROFILES = {
+  drip: {
+    surface: "concrete",
+    palette: { outer: "#1C1F26", top: "#CFC9BE", bottom: "#36547C", shoes: "#F5F2EB", acc: "#D93829" },
+    patterns: { outer: "puffer", top: "fleece", bottom: "denim", shoes: "leather" },
+    graphic: true
+  },
+  gorpcore: {
+    surface: "slate",
+    palette: { outer: "#2D5A4C", top: "#D97B29", bottom: "#2A3038", shoes: "#4A5240", acc: "#1F242B" },
+    patterns: { outer: "ripstop", top: "fleece", bottom: "ripstop", shoes: "mesh" },
+    graphic: false
+  },
+  opium: {
+    surface: "concrete",
+    palette: { outer: "#141518", top: "#22242A", bottom: "#111215", shoes: "#0E0F12", acc: "#94A3B8" },
+    patterns: { outer: "leather", top: "knit", bottom: "denim", shoes: "leather" },
+    graphic: true
+  },
+  techwear: {
+    surface: "slate",
+    palette: { outer: "#1E242B", top: "#38414D", bottom: "#1A1E24", shoes: "#272C33", acc: "#38BDF8" },
+    patterns: { outer: "ripstop", top: "mesh", bottom: "ripstop", shoes: "mesh" },
+    graphic: false
+  },
+  starboy: {
+    surface: "wood",
+    palette: { outer: "#1C1917", top: "#292524", bottom: "#18181B", shoes: "#2C1810", acc: "#A16207" },
+    patterns: { outer: "leather", top: "knit", bottom: "wool", shoes: "leather" },
+    graphic: false
+  },
+  cleangirl: {
+    surface: "linen",
+    palette: { outer: "#DFD5C5", top: "#FAF8F4", bottom: "#9BB0C9", shoes: "#F7F5F0", acc: "#2E4057" },
+    patterns: { outer: "wool", top: "knit", bottom: "denim", shoes: "suede" },
+    graphic: false
+  },
+  casual: {
+    surface: "linen",
+    palette: { outer: "#3E566E", top: "#E4DFD5", bottom: "#35537A", shoes: "#F1EFEA", acc: "#8C5A3C" },
+    patterns: { outer: "nylon", top: "fleece", bottom: "denim", shoes: "leather" },
+    graphic: false
+  },
+  sport: {
+    surface: "slate",
+    palette: { outer: "#1D6FA5", top: "#EEF2F6", bottom: "#27313D", shoes: "#F26430", acc: "#1F2933" },
+    patterns: { outer: "ripstop", top: "mesh", bottom: "nylon", shoes: "mesh" },
+    graphic: false
+  },
+  classic: {
+    surface: "paper",
+    palette: { outer: "#8C6D4F", top: "#F6F8FB", bottom: "#2C3540", shoes: "#4A2E1B", acc: "#6E3B23" },
+    patterns: { outer: "wool", top: "stripe", bottom: "wool", shoes: "leather" },
+    graphic: false
+  },
+  street: {
+    surface: "concrete",
+    palette: { outer: "#26292E", top: "#6A7B53", bottom: "#363D47", shoes: "#F4F1EB", acc: "#D97724" },
+    patterns: { outer: "puffer", top: "fleece", bottom: "denim", shoes: "leather" },
+    graphic: true
+  },
+  minimal: {
+    surface: "paper",
+    palette: { outer: "#CFC9BE", top: "#FAF9F5", bottom: "#22252A", shoes: "#F6F6F4", acc: "#8E8A82" },
+    patterns: { outer: "wool", top: "linen", bottom: "linen", shoes: "leather" },
+    graphic: false
+  },
+  smart: {
+    surface: "wood",
+    palette: { outer: "#263B59", top: "#ECF1F8", bottom: "#B89F7D", shoes: "#6B442A", acc: "#3A2618" },
+    patterns: { outer: "wool", top: "knit", bottom: "linen", shoes: "suede" },
+    graphic: false
+  },
+  outdoor: {
+    surface: "slate",
+    palette: { outer: "#2F5D50", top: "#C46D3B", bottom: "#3E433B", shoes: "#594636", acc: "#D99B26" },
+    patterns: { outer: "ripstop", top: "fleece", bottom: "ripstop", shoes: "suede" },
+    graphic: false
+  },
+  vintage: {
+    surface: "wood",
+    palette: { outer: "#7A4928", top: "#B84A39", bottom: "#4F6782", shoes: "#DFD6C7", acc: "#9C7A3C" },
+    patterns: { outer: "suede", top: "plaid", bottom: "denim", shoes: "suede" },
+    graphic: false
+  },
+  business: {
+    surface: "paper",
+    palette: { outer: "#1F2937", top: "#FFFFFF", bottom: "#273344", shoes: "#2B1B12", acc: "#4B3621" },
+    patterns: { outer: "wool", top: "stripe", bottom: "wool", shoes: "leather" },
+    graphic: false
+  },
+  athleisure: {
+    surface: "linen",
+    palette: { outer: "#8C969E", top: "#F2EFE9", bottom: "#343A40", shoes: "#FFFFFF", acc: "#5E6B73" },
+    patterns: { outer: "nylon", top: "fleece", bottom: "knit", shoes: "mesh" },
+    graphic: false
+  },
+  boho: {
+    surface: "wood",
+    palette: { outer: "#A86844", top: "#F5ECE1", bottom: "#7D4E57", shoes: "#8C583A", acc: "#C68B59" },
+    patterns: { outer: "suede", top: "linen", bottom: "plaid", shoes: "suede" },
+    graphic: false
+  },
+  preppy: {
+    surface: "linen",
+    palette: { outer: "#1E355E", top: "#F7F4ED", bottom: "#C2AA83", shoes: "#6B3E26", acc: "#8F2D36" },
+    patterns: { outer: "wool", top: "stripe", bottom: "linen", shoes: "leather" },
+    graphic: false
+  },
+  rock: {
+    surface: "concrete",
+    palette: { outer: "#1C1E22", top: "#32363E", bottom: "#18191C", shoes: "#141518", acc: "#8A8F98" },
+    patterns: { outer: "leather", top: "denim", bottom: "denim", shoes: "leather" },
+    graphic: true
+  },
+  romantic: {
+    surface: "paper",
+    palette: { outer: "#DFC2C4", top: "#FCF6F3", bottom: "#B89B9E", shoes: "#ECDAD6", acc: "#C89D7C" },
+    patterns: { outer: "wool", top: "linen", bottom: "stripe", shoes: "suede" },
+    graphic: false
+  },
+  oldmoney: {
+    surface: "linen",
+    palette: { outer: "#B5946B", top: "#F8F3EA", bottom: "#DFD3BE", shoes: "#5E3D28", acc: "#7C583A" },
+    patterns: { outer: "wool", top: "knit", bottom: "linen", shoes: "suede" },
+    graphic: false
+  },
+  y2k: {
+    surface: "paper",
+    palette: { outer: "#D96B9E", top: "#8ECAE6", bottom: "#456990", shoes: "#F6F3EC", acc: "#E09F3E" },
+    patterns: { outer: "puffer", top: "stripe", bottom: "denim", shoes: "leather" },
+    graphic: true
+  }
+};
+
+const ICONS = {
+  outer: '<svg viewBox="0 0 24 24"><path d="M8 4l-5 4 2 3 3-2v11h8V9l3 2 2-3-5-4-2 2h-4z"/></svg>',
+  top: '<svg viewBox="0 0 24 24"><path d="M9 4h6l5 4-2 3-3-2v11H9V9l-3 2-2-3z"/></svg>',
+  bottom: '<svg viewBox="0 0 24 24"><path d="M7 4h10l1 16h-4l-2-9-2 9H6z"/></svg>',
+  shoes: '<svg viewBox="0 0 24 24"><path d="M3 16v3h18v-2c0-2-3-3-6-3l-4-4-3 2v4z"/></svg>',
+  hat: '<svg viewBox="0 0 24 24"><path d="M5 15a7 7 0 0 1 14 0M3 15h18v2H3z"/></svg>',
+  acc: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="6"/><path d="M9 7l3-3 3 3"/></svg>'
+};
+
+const K = "obraz_dnya_uk_v5";
+const DEF = {
+  t: 5,
+  cond: "cloud",
+  wind: [],
+  style: "drip",
+  fit: "oversize",
+  plans: ["walk"],
+  time: "1",
+  sens: "norm",
+  seed: 1
+};
+let st = { ...DEF };
+
+const $ = id => document.getElementById(id);
+
+function feelsLike(s) {
+  const windPenalty = s.wind.includes("wind") ? 4 : 0;
+  const sunBonus = (s.wind.includes("uv") && s.cond !== "rain" && s.cond !== "snow") ? 2 : 0;
+  const rainPenalty = s.cond === "rain" ? 2 : (s.cond === "snow" ? 1 : 0);
+  const sensOffset = s.sens === "cold" ? -2 : (s.sens === "hot" ? 2 : 0);
+  return Math.round(s.t - windPenalty + sunBonus - rainPenalty - Number(s.time) + sensOffset);
+}
+
+function levelOf(f) {
+  return f <= 2 ? 0 : f <= 13 ? 1 : f <= 21 ? 2 : 3;
+}
+
+function fitSuffix(fit) {
+  if (fit === "oversize") return " (вільний крій)";
+  if (fit === "slim") return " (приталений силует)";
+  return "";
+}
+
+function buildLook(s) {
+  const f = feelsLike(s), lv = levelOf(f), g = S[s.style];
+  const suffix = fitSuffix(s.fit);
+  const items = [
+    ["outer", "Верхній шар", g.outer[lv] === "—" ? "—" : g.outer[lv] + (lv < 3 ? suffix : "")],
+    ["top", "Верх", g.top[lv] + suffix],
+    ["bottom", "Низ", g.bottom[lv] + (lv < 3 && s.fit === "oversize" ? " (вільна посадка)" : "")],
+    ["shoes", "Взуття", g.shoes[lv]],
+    ["hat", "Головний убір", f <= -5 ? "Утеплена шапка біні та баф" : f <= 4 ? "Шапка біні або кепка" : (s.cond === "sun" && f >= 20) || s.wind.includes("uv") ? "Бейсболка або панама від сонця" : "—"],
+    ["acc", "Аксесуари", s.cond === "rain" ? "Складана парасоля та вологозахисна сумка" : f <= 0 ? "Теплі рукавички та сумка через плече" : "Сумка крос-боді / рюкзак і окуляри"]
+  ];
+
+  const notes = [];
+  if (s.cond === "rain") notes.push("Очікується дощ: обирайте водовідштовхувальне просочення та взуття без відкритої замші.");
+  if (s.cond === "snow") notes.push("Сніг та ожеледиця: потрібна підошва з вираженим протектором і високий комір.");
+  if (s.wind.includes("wind")) notes.push("Сильний вітер: щільний зовнішній шар захистить від продування краще за пухку в'язку.");
+  if (s.wind.includes("uv") || (s.cond === "sun" && f >= 22)) notes.push("Активне сонце: знадобляться сонцезахисні окуляри, головний убір і дихаючі натуральні тканини.");
+  if (s.plans.includes("work")) notes.push("Для роботи чи навчання: додайте структуровану сумку або рюкзак під ноутбук.");
+  if (s.plans.includes("gym")) notes.push("Для спортзалу: візьміть змінну форму та кросівки в окремій спортивній сумці.");
+  if (s.plans.includes("date")) notes.push("Для побачення: зробіть ставку на чисте взуття та один виразний акцент.");
+  if (s.plans.includes("trip")) notes.push("У поїздку: багатошаровість дозволить легко адаптуватися до перепадів температури в транспорті.");
+  if (Number(s.time) === 3 && lv <= 1) notes.push("Весь день на вулиці: термобілизна або додатковий шар збережуть комфорт до вечора.");
+  if (!notes.length) notes.push("Збалансований комплект за погодою — речі поєднуються за фактурою та температурним режимом.");
+
+  return { f, lv, items, notes };
+}
+
+/* ============================================================================
+   РЕАЛІСТИЧНИЙ ФОТОГРАФІЧНИЙ FLAT LAY РЕНДЕРЕР ОДЯГУ НА CANVAS
+   ============================================================================ */
+function makeRng(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0;
+    a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function hashStr(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function shiftHex(hex, amt) {
+  const num = parseInt(hex.slice(1), 16);
+  let r = Math.min(255, Math.max(0, ((num >> 16) & 255) + amt));
+  let g = Math.min(255, Math.max(0, ((num >> 8) & 255) + amt));
+  let b = Math.min(255, Math.max(0, (num & 255) + amt));
+  return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+
+const patternCache = new Map();
+function getFabricPattern(ctx, type, baseColor, seed) {
+  const key = `${type}_${baseColor}_${seed % 7}`;
+  if (patternCache.has(key)) return patternCache.get(key);
+
+  const pcan = document.createElement("canvas");
+  pcan.width = 96;
+  pcan.height = 96;
+  const p = pcan.getContext("2d");
+  const rng = makeRng(hashStr(key));
+
+  p.fillStyle = baseColor;
+  p.fillRect(0, 0, 96, 96);
+
+  if (type === "denim") {
+    // Саржеве діагональне переплетення селвідж-деніму + варіація нитки
+    p.strokeStyle = "rgba(255,255,255,0.14)";
+    p.lineWidth = 1;
+    for (let i = -96; i < 192; i += 3) {
+      p.beginPath(); p.moveTo(i, 0); p.lineTo(i + 96, 96); p.stroke();
+    }
+    p.strokeStyle = "rgba(10,18,32,0.12)";
+    for (let i = -96; i < 192; i += 6) {
+      p.beginPath(); p.moveTo(i + 1.5, 0); p.lineTo(i + 97.5, 96); p.stroke();
+    }
+    for (let i = 0; i < 420; i++) {
+      p.fillStyle = rng() > 0.5 ? "rgba(255,255,255,0.08)" : "rgba(5,10,20,0.15)";
+      p.fillRect(rng() * 96, rng() * 96, 1.4, 1.4);
+    }
+  } else if (type === "fleece") {
+    // Щільний бавовняний футер (heavyweight cotton 500gsm)
+    for (let i = 0; i < 750; i++) {
+      p.fillStyle = rng() > 0.5 ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.07)";
+      p.fillRect(rng() * 96, rng() * 96, 1.3, 1.3);
+    }
+  } else if (type === "ripstop") {
+    // Армований нейлон рипстоп (характерна клітинка для Gorpcore / Techwear)
+    p.strokeStyle = "rgba(255,255,255,0.11)";
+    p.lineWidth = 1;
+    for (let i = 0; i < 96; i += 8) {
+      p.beginPath(); p.moveTo(i, 0); p.lineTo(i, 96); p.stroke();
+      p.beginPath(); p.moveTo(0, i); p.lineTo(96, i); p.stroke();
+    }
+    p.fillStyle = "rgba(255,255,255,0.05)";
+    for (let x = 0; x < 96; x += 16) {
+      for (let y = 0; y < 96; y += 16) p.fillRect(x, y, 8, 8);
+    }
+  } else if (type === "puffer") {
+    // Матово-сатинова плащівка пуховика з м'яким відблиском
+    const g = p.createLinearGradient(0, 0, 96, 96);
+    g.addColorStop(0, "rgba(255,255,255,0.12)");
+    g.addColorStop(0.5, "rgba(255,255,255,0.02)");
+    g.addColorStop(1, "rgba(0,0,0,0.14)");
+    p.fillStyle = g;
+    p.fillRect(0, 0, 96, 96);
+    for (let i = 0; i < 240; i++) {
+      p.fillStyle = "rgba(255,255,255,0.04)";
+      p.fillRect(rng() * 96, rng() * 96, 1, 1);
+    }
+  } else if (type === "plaid") {
+    p.fillStyle = "rgba(255,255,255,0.16)";
+    p.fillRect(0, 14, 96, 10);
+    p.fillRect(0, 62, 96, 5);
+    p.fillRect(14, 0, 10, 96);
+    p.fillRect(62, 0, 5, 96);
+    p.fillStyle = "rgba(0,0,0,0.18)";
+    p.fillRect(0, 38, 96, 7);
+    p.fillRect(38, 0, 7, 96);
+  } else if (type === "stripe") {
+    p.fillStyle = "rgba(255,255,255,0.22)";
+    for (let y = 0; y < 96; y += 10) p.fillRect(0, y, 96, 2.5);
+  } else if (type === "knit") {
+    p.strokeStyle = "rgba(255,255,255,0.16)";
+    p.lineWidth = 1.2;
+    for (let x = 4; x < 96; x += 8) {
+      for (let y = 2; y < 96; y += 5) {
+        p.beginPath(); p.moveTo(x - 2.5, y); p.lineTo(x, y + 3); p.lineTo(x + 2.5, y); p.stroke();
+      }
+    }
+  } else if (type === "wool") {
+    for (let i = 0; i < 480; i++) {
+      p.fillStyle = rng() > 0.5 ? "rgba(255,255,255,0.09)" : "rgba(0,0,0,0.12)";
+      p.fillRect(rng() * 96, rng() * 96, 2.2, 1.2);
+    }
+  } else if (type === "suede") {
+    for (let i = 0; i < 550; i++) {
+      p.fillStyle = rng() > 0.5 ? "rgba(255,245,230,0.09)" : "rgba(20,12,5,0.14)";
+      p.beginPath(); p.arc(rng() * 96, rng() * 96, 1.1, 0, Math.PI * 2); p.fill();
+    }
+  } else if (type === "leather") {
+    const grad = p.createLinearGradient(0, 0, 96, 96);
+    grad.addColorStop(0, "rgba(255,255,255,0.18)");
+    grad.addColorStop(0.45, "rgba(255,255,255,0.02)");
+    grad.addColorStop(1, "rgba(0,0,0,0.22)");
+    p.fillStyle = grad;
+    p.fillRect(0, 0, 96, 96);
+    // Природна зернистість шкіри
+    p.strokeStyle = "rgba(0,0,0,0.08)";
+    p.lineWidth = 0.8;
+    for (let i = 0; i < 45; i++) {
+      const gx = rng() * 96, gy = rng() * 96;
+      p.beginPath(); p.arc(gx, gy, 2 + rng() * 3, 0, Math.PI * 1.4); p.stroke();
+    }
+  } else if (type === "mesh") {
+    p.fillStyle = "rgba(0,0,0,0.16)";
+    for (let y = 0; y < 96; y += 5) {
+      for (let x = (y % 10 === 0 ? 0 : 2.5); x < 96; x += 5) {
+        p.beginPath(); p.arc(x, y, 1.15, 0, Math.PI * 2); p.fill();
+      }
+    }
+  } else {
+    p.strokeStyle = "rgba(255,255,255,0.10)";
+    p.lineWidth = 1;
+    for (let i = 0; i < 96; i += 3) {
+      p.beginPath(); p.moveTo(i, 0); p.lineTo(i, 96); p.stroke();
+    }
+    p.strokeStyle = "rgba(0,0,0,0.06)";
+    for (let j = 0; j < 96; j += 3) {
+      p.beginPath(); p.moveTo(0, j); p.lineTo(96, j); p.stroke();
+    }
+  }
+
+  const pat = ctx.createPattern(pcan, "repeat");
+  patternCache.set(key, pat);
+  return pat;
+}
+
+function drawSurface(ctx, w, h, surfaceType, cond, lv, rng) {
+  let c1 = "#EBE5DC", c2 = "#DDD4C6";
+  if (surfaceType === "paper") { c1 = "#F4F1EC"; c2 = "#E6E0D5"; }
+  else if (surfaceType === "slate") { c1 = "#D8DEE5"; c2 = "#C3CCD6"; }
+  else if (surfaceType === "wood") { c1 = "#E7D7C1"; c2 = "#D4BE9E"; }
+  else if (surfaceType === "concrete") { c1 = "#DCDAD6"; c2 = "#C5C2BC"; }
+
+  if (cond === "rain") { c1 = shiftHex(c1, -12); c2 = shiftHex(c2, -14); }
+  else if (cond === "snow" || lv === 0) { c1 = "#E7EEF6"; c2 = "#D3DFEC"; }
+  else if (cond === "sun") { c1 = shiftHex(c1, 5); c2 = shiftHex(c2, 3); }
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, c1);
+  bg.addColorStop(1, c2);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.save();
+  if (surfaceType === "wood") {
+    ctx.strokeStyle = "rgba(95,65,35,0.09)";
+    ctx.lineWidth = 2;
+    for (let x = 0; x < w; x += 84) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let i = 0; i < 65; i++) {
+      const y = rng() * h;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.bezierCurveTo(w * 0.3, y + (rng() - 0.5) * 18, w * 0.7, y + (rng() - 0.5) * 18, w, y);
+      ctx.stroke();
+    }
+  } else if (surfaceType === "concrete") {
+    // Мікротекстура студійного мікроцементу
+    for (let i = 0; i < 2400; i++) {
+      ctx.fillStyle = rng() > 0.5 ? "rgba(255,255,255,0.16)" : "rgba(35,38,42,0.075)";
+      ctx.fillRect(rng() * w, rng() * h, 2.2, 2.2);
+    }
+  } else if (surfaceType === "linen") {
+    ctx.strokeStyle = "rgba(85,75,62,0.055)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 5) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  } else {
+    for (let i = 0; i < 1400; i++) {
+      ctx.fillStyle = rng() > 0.5 ? "rgba(255,255,255,0.22)" : "rgba(25,35,50,0.055)";
+      ctx.fillRect(rng() * w, rng() * h, 2, 2);
+    }
+  }
+
+  // Студійне софтбокс-освітлення з верхнього лівого кута + натуральна віньєтка
+  const studioLight = ctx.createRadialGradient(w * 0.22, h * 0.16, 40, w * 0.36, h * 0.32, w * 0.96);
+  studioLight.addColorStop(0, cond === "sun" ? "rgba(255,248,220,0.54)" : "rgba(255,255,255,0.36)");
+  studioLight.addColorStop(1, "rgba(0,0,0,0.08)");
+  ctx.fillStyle = studioLight;
+  ctx.fillRect(0, 0, w, h);
+  ctx.restore();
+}
+
+// Двошарова реалістична тінь (розсіяна студійна + щільна контактна окклюзія)
+function fillWithRealisticShadow(ctx, fillStyle, drawPathFn) {
+  ctx.save();
+  drawPathFn();
+  ctx.shadowColor = "rgba(12, 18, 28, 0.24)";
+  ctx.shadowBlur = 28;
+  ctx.shadowOffsetX = 7;
+  ctx.shadowOffsetY = 16;
+  ctx.fillStyle = fillStyle;
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  drawPathFn();
+  ctx.shadowColor = "rgba(8, 12, 18, 0.32)";
+  ctx.shadowBlur = 6;
+  ctx.shadowOffsetX = 2;
+  ctx.shadowOffsetY = 4;
+  ctx.fillStyle = fillStyle;
+  ctx.fill();
+  ctx.restore();
+}
+
+// Об'ємна світлотінь і натуральні складки тканини всередині кліп-маски
+function applyGarmentShading(ctx, w, h, folds = 5, angle = 0.08) {
+  ctx.save();
+  ctx.clip();
+  const grad = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+  grad.addColorStop(0, "rgba(255,255,255,0.20)");
+  grad.addColorStop(0.52, "rgba(255,255,255,0)");
+  grad.addColorStop(1, "rgba(0,0,0,0.24)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(-w, -h, w * 2, h * 2);
+
+  // Реалістичні діагональні складки драпірування
+  ctx.rotate(angle);
+  for (let i = 0; i < folds; i++) {
+    const fx = -w * 0.34 + (i * w * 0.68) / Math.max(1, folds - 1);
+    const fGrad = ctx.createLinearGradient(fx - 14, 0, fx + 14, 0);
+    fGrad.addColorStop(0, "rgba(0,0,0,0)");
+    fGrad.addColorStop(0.42, "rgba(0,0,0,0.10)");
+    fGrad.addColorStop(0.64, "rgba(255,255,255,0.12)");
+    fGrad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = fGrad;
+    ctx.fillRect(fx - 14, -h * 0.5, 28, h);
+  }
+  ctx.restore();
+}
+
+function drawSeamLine(ctx, x1, y1, x2, y2, color = "rgba(255,255,255,0.28)") {
+  ctx.save();
+  ctx.setLineDash([4, 3]);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawButton(ctx, x, y, r, color) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x + 1.2, y + 1.8, r, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(0,0,0,0.35)";
+  ctx.fill();
+
+  const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+  g.addColorStop(0, shiftHex(color, 52));
+  g.addColorStop(0.7, color);
+  g.addColorStop(1, shiftHex(color, -38));
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = g;
+  ctx.fill();
+
+  ctx.fillStyle = "rgba(0,0,0,0.52)";
+  ctx.beginPath();
+  ctx.arc(x - r * 0.25, y - r * 0.2, 0.85, 0, Math.PI * 2);
+  ctx.arc(x + r * 0.25, y + r * 0.2, 0.85, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+// 1. Реалістичний верх (худі з капюшоном і шнурками / светр / сорочка / бокс-футболка)
+function drawTopGarment(ctx, x, y, scale, color, patternType, lv, style, fit, seed) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+
+  const isHoodie = (lv === 1 && ["drip", "street", "casual", "sport", "athleisure", "y2k"].includes(style))
+    || (lv === 0 && ["drip", "street", "athleisure"].includes(style));
+  const wMult = fit === "oversize" || ["drip", "street", "opium"].includes(style) ? 1.18 : fit === "slim" || style === "starboy" ? 0.89 : 1.0;
+  const bw = 150 * wMult;
+  const bh = 188;
+  const longSleeve = lv <= 1;
+  const sLen = longSleeve ? 150 : 62;
+  const sAng = longSleeve ? 0.38 : 0.54;
+
+  // Об'ємний капюшон позаду коміра для худі
+  if (isHoodie) {
+    ctx.save();
+    const traceHood = () => {
+      ctx.beginPath();
+      ctx.moveTo(-36, -bh / 2 + 4);
+      ctx.bezierCurveTo(-48, -bh / 2 - 42, 48, -bh / 2 - 42, 36, -bh / 2 + 4);
+      ctx.quadraticCurveTo(0, -bh / 2 + 24, -36, -bh / 2 + 4);
+      ctx.closePath();
+    };
+    fillWithRealisticShadow(ctx, shiftHex(color, -14), traceHood);
+    traceHood();
+    ctx.strokeStyle = shiftHex(color, -34);
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const traceBody = () => {
+    ctx.beginPath();
+    ctx.moveTo(-30, -bh / 2);
+    ctx.quadraticCurveTo(0, -bh / 2 + 8, 30, -bh / 2);
+    ctx.lineTo(bw / 2, -bh / 2 + 18);
+    // Правий рукав зі складкою біля манжета
+    ctx.quadraticCurveTo(
+      bw / 2 + Math.cos(sAng) * sLen * 0.55,
+      -bh / 2 + 16 + Math.sin(sAng) * sLen * 0.55,
+      bw / 2 + Math.cos(sAng) * sLen,
+      -bh / 2 + 18 + Math.sin(sAng) * sLen
+    );
+    ctx.lineTo(bw / 2 + Math.cos(sAng) * sLen - 17, -bh / 2 + 54 + Math.sin(sAng) * sLen);
+    ctx.quadraticCurveTo(bw / 2 + 14, -bh / 2 + 65, bw / 2 - 4, -bh / 2 + 73);
+    ctx.quadraticCurveTo(bw / 2 - (fit === "slim" ? 9 : 1), 0, bw / 2 - (fit === "slim" ? 6 : 0), bh / 2);
+    ctx.quadraticCurveTo(0, bh / 2 + 5, -bw / 2 + (fit === "slim" ? 6 : 0), bh / 2);
+    ctx.quadraticCurveTo(-bw / 2 + (fit === "slim" ? 9 : 1), 0, -bw / 2 + 4, -bh / 2 + 73);
+    ctx.quadraticCurveTo(
+      -bw / 2 - 14, -bh / 2 + 65,
+      -bw / 2 - Math.cos(sAng) * sLen + 17, -bh / 2 + 54 + Math.sin(sAng) * sLen
+    );
+    ctx.lineTo(-bw / 2 - Math.cos(sAng) * sLen, -bh / 2 + 18 + Math.sin(sAng) * sLen);
+    ctx.quadraticCurveTo(
+      -bw / 2 - Math.cos(sAng) * sLen * 0.55,
+      -bh / 2 + 16 + Math.sin(sAng) * sLen * 0.55,
+      -bw / 2,
+      -bh / 2 + 18
+    );
+    ctx.closePath();
+  };
+
+  const pat = getFabricPattern(ctx, patternType, color, seed);
+  fillWithRealisticShadow(ctx, pat, traceBody);
+
+  traceBody();
+  applyGarmentShading(ctx, bw + sLen * 1.6, bh + 44, 5, 0.06);
+
+  traceBody();
+  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = shiftHex(color, -34);
+  ctx.stroke();
+
+  // Втачні шви пройм (спущене плече для оверсайз)
+  ctx.save();
+  ctx.strokeStyle = shiftHex(color, -28);
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(-bw / 2, -bh / 2 + 18);
+  ctx.quadraticCurveTo(-bw / 2 + 10, -bh / 2 + 46, -bw / 2 + 4, -bh / 2 + 73);
+  ctx.moveTo(bw / 2, -bh / 2 + 18);
+  ctx.quadraticCurveTo(bw / 2 - 10, -bh / 2 + 46, bw / 2 - 4, -bh / 2 + 73);
+  ctx.stroke();
+  ctx.restore();
+
+  // Комір та бірка бренду всередині горловини
+  if (lv === 0 && !isHoodie) {
+    ctx.beginPath();
+    ctx.roundRect(-28, -bh / 2 - 18, 56, 26, 9);
+    ctx.fillStyle = shiftHex(color, -12);
+    ctx.fill();
+    ctx.strokeStyle = shiftHex(color, -34);
+    ctx.stroke();
+    drawSeamLine(ctx, -26, -bh / 2 - 5, 26, -bh / 2 - 5);
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(-30, -bh / 2);
+    ctx.quadraticCurveTo(0, -bh / 2 + 10, 30, -bh / 2);
+    ctx.quadraticCurveTo(0, -bh / 2 + 30, -30, -bh / 2);
+    ctx.fillStyle = shiftHex(color, -42);
+    ctx.fill();
+
+    // Тканинна бірка на горловині
+    ctx.fillStyle = "#181C22";
+    ctx.fillRect(-10, -bh / 2 + 7, 20, 6);
+
+    ctx.beginPath();
+    ctx.moveTo(-30, -bh / 2);
+    ctx.quadraticCurveTo(0, -bh / 2 + 30, 30, -bh / 2);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = shiftHex(color, -16);
+    ctx.stroke();
+  }
+
+  // Кишеня-кенгуру та шнурки для худі
+  if (isHoodie) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-46, bh / 2 - 16);
+    ctx.lineTo(-34, bh / 2 - 64);
+    ctx.lineTo(34, bh / 2 - 64);
+    ctx.lineTo(46, bh / 2 - 16);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(0,0,0,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = shiftHex(color, -28);
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+
+    // Шнурки капюшона з металевими наконечниками
+    [-9, 9].forEach((sx, idx) => {
+      ctx.strokeStyle = shiftHex(color, 26);
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(sx, -bh / 2 + 22);
+      ctx.quadraticCurveTo(sx + (idx === 0 ? -3 : 4), -bh / 2 + 44, sx + (idx === 0 ? -1 : 2), -bh / 2 + 64);
+      ctx.stroke();
+      ctx.fillStyle = "#CBD5E1";
+      ctx.fillRect(sx + (idx === 0 ? -2.5 : 0.5), -bh / 2 + 64, 3, 6);
+    });
+    ctx.restore();
+  }
+
+  // Хайповий принт/вишивка на грудях для Drip / Opium / Street / Y2K
+  const prof = STYLE_PROFILES[style];
+  if (prof && prof.graphic) {
+    ctx.save();
+    ctx.translate(0, -14);
+    if (style === "opium") {
+      // Готична хромована зірка / емблема
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.78)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const ang = (i * Math.PI) / 4;
+        const r = i % 2 === 0 ? 22 : 7;
+        ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    } else {
+      // Стрітвір-логотип / вишивка на грудях
+      ctx.fillStyle = style === "drip" ? "#D93829" : shiftHex(color, color === "#1C1E22" ? 90 : -75);
+      ctx.font = "800 15px Unbounded, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(style === "drip" ? "DRIP®" : style === "y2k" ? "★ 2000" : "STUDIO", 0, 4);
+    }
+    ctx.restore();
+  }
+
+  // Трикотажна резинка знизу + відстрочка
+  if (lv <= 1) {
+    ctx.fillStyle = "rgba(0,0,0,0.09)";
+    ctx.fillRect(-bw / 2 + 2, bh / 2 - 17, bw - 4, 17);
+    drawSeamLine(ctx, -bw / 2 + 4, bh / 2 - 17, bw / 2 - 4, bh / 2 - 17);
+  } else {
+    drawSeamLine(ctx, -bw / 2 + 4, bh / 2 - 9, bw / 2 - 4, bh / 2 - 9);
+  }
+
+  ctx.restore();
+}
+
+// 2. Реалістичний верхній шар (об'ємний пуховик-дутик / шкіряна varsity-куртка / мембранний хардшелл / пальто)
+function drawOuterGarment(ctx, x, y, scale, color, patternType, lv, style, fit, seed) {
+  if (lv === 3) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+
+  const isLongCoat = (lv === 0 && ["classic", "minimal", "business", "preppy", "romantic", "oldmoney", "starboy", "cleangirl", "opium"].includes(style))
+    || (lv === 1 && ["classic", "business"].includes(style));
+  const isPuffer = lv === 0 && ["drip", "gorpcore", "street", "casual", "sport", "athleisure", "y2k", "techwear"].includes(style);
+  const wMult = fit === "oversize" || ["drip", "street", "opium"].includes(style) ? 1.18 : 1.03;
+  const bw = 168 * wMult;
+  const bh = isLongCoat ? 256 : 198;
+  const sLen = 158;
+  const sAng = 0.34;
+
+  const traceOuter = () => {
+    ctx.beginPath();
+    ctx.moveTo(-34, -bh / 2);
+    ctx.lineTo(34, -bh / 2);
+    ctx.lineTo(bw / 2, -bh / 2 + 20);
+    ctx.quadraticCurveTo(
+      bw / 2 + Math.cos(sAng) * sLen * 0.55,
+      -bh / 2 + 18 + Math.sin(sAng) * sLen * 0.55,
+      bw / 2 + Math.cos(sAng) * sLen,
+      -bh / 2 + 20 + Math.sin(sAng) * sLen
+    );
+    ctx.lineTo(bw / 2 + Math.cos(sAng) * sLen - 18, -bh / 2 + 58 + Math.sin(sAng) * sLen);
+    ctx.quadraticCurveTo(bw / 2 + 14, -bh / 2 + 72, bw / 2 - 4, -bh / 2 + 80);
+    ctx.lineTo(bw / 2 + (isLongCoat ? 8 : 0), bh / 2);
+    ctx.lineTo(-bw / 2 - (isLongCoat ? 8 : 0), bh / 2);
+    ctx.lineTo(-bw / 2 + 4, -bh / 2 + 80);
+    ctx.quadraticCurveTo(-bw / 2 - 14, -bh / 2 + 72, -bw / 2 - Math.cos(sAng) * sLen + 18, -bh / 2 + 58 + Math.sin(sAng) * sLen);
+    ctx.lineTo(-bw / 2 - Math.cos(sAng) * sLen, -bh / 2 + 20 + Math.sin(sAng) * sLen);
+    ctx.quadraticCurveTo(
+      -bw / 2 - Math.cos(sAng) * sLen * 0.55,
+      -bh / 2 + 18 + Math.sin(sAng) * sLen * 0.55,
+      -bw / 2,
+      -bh / 2 + 20
+    );
+    ctx.closePath();
+  };
+
+  const pat = getFabricPattern(ctx, patternType, color, seed + 11);
+  fillWithRealisticShadow(ctx, pat, traceOuter);
+
+  // Реалістичні 3D пухові камери (baffles) для пуховика
+  if (isPuffer) {
+    ctx.save();
+    traceOuter();
+    ctx.clip();
+    for (let yy = -bh / 2 + 34; yy < bh / 2; yy += 38) {
+      const pGrad = ctx.createLinearGradient(0, yy - 19, 0, yy + 19);
+      pGrad.addColorStop(0, "rgba(0,0,0,0.24)");
+      pGrad.addColorStop(0.35, "rgba(255,255,255,0.18)");
+      pGrad.addColorStop(0.75, "rgba(255,255,255,0.03)");
+      pGrad.addColorStop(1, "rgba(0,0,0,0.28)");
+      ctx.fillStyle = pGrad;
+      ctx.fillRect(-320, yy - 19, 640, 38);
+    }
+    ctx.restore();
+  } else {
+    traceOuter();
+    applyGarmentShading(ctx, bw + sLen * 1.6, bh + 40, 5, -0.06);
+  }
+
+  traceOuter();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = shiftHex(color, -36);
+  ctx.stroke();
+
+  // Контрастні шкіряні рукави для Drip varsity-куртки
+  if (style === "drip" && lv === 1) {
+    ctx.save();
+    traceOuter();
+    ctx.clip();
+    ctx.fillStyle = "#EAE5DC";
+    ctx.fillRect(bw / 2 - 4, -bh / 2, 220, bh + 80);
+    ctx.fillRect(-bw / 2 - 216, -bh / 2, 220, bh + 80);
+    ctx.restore();
+  }
+
+  // Внутрішня підкладка коміра з етикеткою
+  ctx.beginPath();
+  ctx.moveTo(-34, -bh / 2);
+  ctx.lineTo(0, -bh / 2 + 44);
+  ctx.lineTo(34, -bh / 2);
+  ctx.closePath();
+  ctx.fillStyle = shiftHex(color, -44);
+  ctx.fill();
+
+  // Борт і центральна металева/водозахисна блискавка
+  const zipX = style === "rock" || style === "opium" ? 14 : 0;
+  ctx.beginPath();
+  ctx.moveTo(zipX, -bh / 2 + 38);
+  ctx.lineTo(zipX, bh / 2);
+  ctx.strokeStyle = ["rock", "opium", "drip", "techwear"].includes(style) ? "#CBD5E1" : shiftHex(color, -42);
+  ctx.lineWidth = ["rock", "opium", "drip", "techwear"].includes(style) ? 2.6 : 1.8;
+  ctx.stroke();
+
+  // Бігунок блискавки (zip puller)
+  ctx.fillStyle = "#E2E8F0";
+  ctx.beginPath();
+  ctx.roundRect(zipX - 3, -bh / 2 + 52, 6, 12, 2);
+  ctx.fill();
+
+  // Об'ємні лацкани з тінню під ними
+  [-1, 1].forEach(dir => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(dir * 34, -bh / 2);
+    ctx.lineTo(dir * 4, -bh / 2 + 44);
+    ctx.lineTo(dir * 38, -bh / 2 + 54);
+    ctx.lineTo(dir * 26, -bh / 2 + 22);
+    ctx.closePath();
+    ctx.shadowColor = "rgba(0,0,0,0.26)";
+    ctx.shadowBlur = 5;
+    ctx.shadowOffsetY = 3;
+    ctx.fillStyle = shiftHex(color, -12);
+    ctx.fill();
+    ctx.strokeStyle = shiftHex(color, -32);
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Реалістичні ґудзики або металеві кнопки
+  const btnColor = ["rock", "opium", "drip", "techwear"].includes(style) ? "#CBD5E1" : shiftHex(color, -46);
+  for (let i = 0; i < 3; i++) {
+    drawButton(ctx, 12, -bh / 2 + 66 + i * 40, 4.2, btnColor);
+  }
+
+  // Кишені з клапанами або водозахисними блискавками (Gorpcore / Techwear)
+  [-1, 1].forEach(dir => {
+    const px = dir > 0 ? bw / 2 - 48 : -bw / 2 + 16;
+    ctx.save();
+    if (["gorpcore", "techwear"].includes(style)) {
+      ctx.strokeStyle = "#0F172A";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(px + 6, 12);
+      ctx.lineTo(px + 26, 48);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = shiftHex(color, -36);
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(px, 22, 32, 36);
+      ctx.fillStyle = shiftHex(color, -10);
+      ctx.fillRect(px - 1, 20, 34, 9);
+      ctx.strokeRect(px - 1, 20, 34, 9);
+    }
+    ctx.restore();
+  });
+
+  ctx.restore();
+}
+
+// 3. Реалістичний низ (stacked-джинси зі складками / карго зі стропами / класичні штани / спідниця)
+function drawBottomGarment(ctx, x, y, scale, color, patternType, lv, style, fit, seed) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+
+  const isSkirt = (style === "romantic" && lv <= 2) || (style === "boho" && (lv === 1 || lv === 2)) || (style === "y2k" && lv === 2);
+  const isShorts = lv === 3 && !["classic", "business", "starboy"].includes(style);
+  const isStacked = ["drip", "street", "opium", "y2k"].includes(style) && !isShorts && !isSkirt;
+  const wMult = fit === "oversize" || ["drip", "street", "opium", "boho", "gorpcore"].includes(style) ? 1.22 : fit === "slim" || ["rock", "starboy"].includes(style) ? 0.88 : 1.0;
+
+  const waistW = 112;
+  const legLen = isShorts ? 96 : isSkirt ? 168 : 232;
+  const legW = 48 * wMult;
+
+  const traceBottom = () => {
+    ctx.beginPath();
+    if (isSkirt) {
+      ctx.moveTo(-waistW / 2, -legLen / 2);
+      ctx.lineTo(waistW / 2, -legLen / 2);
+      ctx.quadraticCurveTo(waistW / 2 + 24, 0, waistW / 2 + 42, legLen / 2);
+      ctx.quadraticCurveTo(0, legLen / 2 + 8, -waistW / 2 - 42, legLen / 2);
+      ctx.quadraticCurveTo(-waistW / 2 - 24, 0, -waistW / 2, -legLen / 2);
+      ctx.closePath();
+    } else if (isStacked) {
+      // Характерний хвилястий силует широких stacked-джинсів зі складками біля низу
+      ctx.moveTo(-waistW / 2, -legLen / 2);
+      ctx.lineTo(waistW / 2, -legLen / 2);
+      ctx.quadraticCurveTo(waistW / 2 + 12, -legLen / 2 + 30, waistW / 2 + 10, -legLen / 2 + 52);
+      ctx.bezierCurveTo(14 + legW, 0, 8 + legW, legLen * 0.25, 14 + legW, legLen / 2);
+      ctx.lineTo(10, legLen / 2);
+      ctx.lineTo(0, -legLen / 2 + 64);
+      ctx.lineTo(-10, legLen / 2);
+      ctx.lineTo(-14 - legW, legLen / 2);
+      ctx.bezierCurveTo(-8 - legW, legLen * 0.25, -14 - legW, 0, -waistW / 2 - 10, -legLen / 2 + 52);
+      ctx.quadraticCurveTo(-waistW / 2 - 12, -legLen / 2 + 30, -waistW / 2, -legLen / 2);
+      ctx.closePath();
+    } else {
+      ctx.moveTo(-waistW / 2, -legLen / 2);
+      ctx.lineTo(waistW / 2, -legLen / 2);
+      ctx.quadraticCurveTo(waistW / 2 + 10, -legLen / 2 + 28, waistW / 2 + 8, -legLen / 2 + 48);
+      ctx.lineTo(10 + legW, legLen / 2);
+      ctx.lineTo(10, legLen / 2);
+      ctx.lineTo(0, -legLen / 2 + 62);
+      ctx.lineTo(-10, legLen / 2);
+      ctx.lineTo(-10 - legW, legLen / 2);
+      ctx.lineTo(-waistW / 2 - 8, -legLen / 2 + 48);
+      ctx.quadraticCurveTo(-waistW / 2 - 10, -legLen / 2 + 28, -waistW / 2, -legLen / 2);
+      ctx.closePath();
+    }
+  };
+
+  const pat = getFabricPattern(ctx, patternType, color, seed + 23);
+  fillWithRealisticShadow(ctx, pat, traceBottom);
+
+  traceBottom();
+  applyGarmentShading(ctx, waistW + 100, legLen + 20, isSkirt ? 6 : 5, -0.05);
+
+  // Горизонтальні заломи внизу штанин (stacking folds) для Drip / Street
+  if (isStacked) {
+    ctx.save();
+    traceBottom();
+    ctx.clip();
+    for (let sy = legLen / 2 - 58; sy < legLen / 2 - 8; sy += 16) {
+      const sGrad = ctx.createLinearGradient(0, sy - 6, 0, sy + 6);
+      sGrad.addColorStop(0, "rgba(0,0,0,0)");
+      sGrad.addColorStop(0.5, "rgba(0,0,0,0.22)");
+      sGrad.addColorStop(1, "rgba(255,255,255,0.14)");
+      ctx.fillStyle = sGrad;
+      ctx.fillRect(-160, sy - 6, 320, 12);
+    }
+    ctx.restore();
+  }
+
+  traceBottom();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = shiftHex(color, -34);
+  ctx.stroke();
+
+  // Пояс зі шльовками та металевим ґудзиком
+  ctx.fillStyle = shiftHex(color, -14);
+  ctx.fillRect(-waistW / 2 + 1, -legLen / 2 + 1, waistW - 2, 14);
+  ctx.strokeStyle = shiftHex(color, -34);
+  ctx.strokeRect(-waistW / 2 + 1, -legLen / 2 + 1, waistW - 2, 14);
+
+  [-42, -16, 16, 42].forEach(lx => {
+    ctx.fillStyle = shiftHex(color, -22);
+    ctx.fillRect(lx - 2, -legLen / 2, 4, 16);
+  });
+  drawButton(ctx, 0, -legLen / 2 + 8, 3.6, "#CBD5E1");
+
+  if (!isSkirt) {
+    // Гульфик і бічні кишені з металевими заклепками
+    ctx.beginPath();
+    ctx.moveTo(0, -legLen / 2 + 15);
+    ctx.lineTo(0, -legLen / 2 + 52);
+    ctx.quadraticCurveTo(6, -legLen / 2 + 50, 8, -legLen / 2 + 42);
+    ctx.strokeStyle = shiftHex(color, -36);
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(-waistW / 2 + 4, -legLen / 2 + 28);
+    ctx.quadraticCurveTo(-waistW / 2 + 22, -legLen / 2 + 28, -waistW / 2 + 24, -legLen / 2 + 15);
+    ctx.moveTo(waistW / 2 - 4, -legLen / 2 + 28);
+    ctx.quadraticCurveTo(waistW / 2 - 22, -legLen / 2 + 28, waistW / 2 - 24, -legLen / 2 + 15);
+    ctx.stroke();
+
+    // Заклепки на кишенях джинсів
+    if (patternType === "denim") {
+      [[-waistW / 2 + 5, -legLen / 2 + 27], [waistW / 2 - 5, -legLen / 2 + 27]].forEach(([rx, ry]) => {
+        ctx.fillStyle = "#D4AF37";
+        ctx.beginPath(); ctx.arc(rx, ry, 1.8, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    drawSeamLine(ctx, -10 - legW + 2, legLen / 2 - 8, -12, legLen / 2 - 8);
+    drawSeamLine(ctx, 12, legLen / 2 - 8, 10 + legW - 2, legLen / 2 - 8);
+
+    // Об'ємні карго-кишені зі стропами для Drip / Street / Techwear / Gorpcore
+    if (["drip", "street", "y2k", "techwear", "gorpcore"].includes(style) && !isShorts) {
+      [-1, 1].forEach(dir => {
+        const cx = dir < 0 ? -10 - legW + 5 : 10 + legW * 0.22;
+        ctx.fillStyle = shiftHex(color, -10);
+        ctx.fillRect(cx, 0, legW * 0.68, 38);
+        ctx.strokeRect(cx, 0, legW * 0.68, 38);
+        ctx.fillStyle = shiftHex(color, -18);
+        ctx.fillRect(cx - 1, 0, legW * 0.68 + 2, 9);
+
+        if (style === "techwear" || style === "drip") {
+          // Декоративна стропа на кишені
+          ctx.strokeStyle = "#111827";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(cx + legW * 0.34, 38);
+          ctx.lineTo(cx + legW * 0.34 + dir * 6, 56);
+          ctx.stroke();
+        }
+      });
+    }
+  }
+
+  ctx.restore();
+}
+
+// 4. Реалістична пара взуття (багатошарові панелі кросівок, люверси, язичок, анатомічна підошва)
+function drawShoesPair(ctx, x, y, scale, color, patternType, lv, style, seed) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+
+  const isBoot = (lv === 0 && !["sport", "athleisure", "gorpcore", "drip"].includes(style)) || style === "opium" || style === "rock";
+  const isSandal = lv === 3 && !["sport", "athleisure", "rock", "classic", "business", "drip"].includes(style);
+
+  [-1, 1].forEach((dir, idx) => {
+    ctx.save();
+    ctx.translate(dir * 39, idx === 0 ? -8 : 8);
+    ctx.rotate(dir * 0.09);
+
+    const traceSole = () => {
+      ctx.beginPath();
+      ctx.moveTo(0, -53);
+      ctx.bezierCurveTo(23 * dir, -53, 25 * dir, -14, 18 * dir, 10);
+      ctx.bezierCurveTo(16 * dir, 28, 20 * dir, 51, 0, 53);
+      ctx.bezierCurveTo(-20 * dir, 51, -16 * dir, 28, -18 * dir, 10);
+      ctx.bezierCurveTo(-25 * dir, -14, -23 * dir, -53, 0, -53);
+      ctx.closePath();
+    };
+
+    const soleColor = ["rock", "opium", "techwear"].includes(style) || isBoot ? "#16181C" : "#F5F3EE";
+    fillWithRealisticShadow(ctx, soleColor, traceSole);
+
+    traceSole();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = "#8C96A4";
+    ctx.stroke();
+
+    // Верх взуття з об'ємним світлотіньовим градієнтом
+    ctx.save();
+    ctx.scale(0.87, 0.91);
+    const pat = getFabricPattern(ctx, patternType, color, seed + 37 + idx);
+    traceSole();
+    ctx.fillStyle = pat;
+    ctx.fill();
+
+    // Контрастна вставка на миску / боковині для кросівок Drip / Street / Clean Look
+    if (["drip", "street", "cleangirl", "y2k"].includes(style)) {
+      ctx.save();
+      traceSole();
+      ctx.clip();
+      ctx.fillStyle = style === "drip" ? "#1E293B" : "#4A6B82";
+      ctx.beginPath();
+      ctx.ellipse(0, -34, 24, 16, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Світлотінь на носку взуття
+    ctx.save();
+    traceSole();
+    ctx.clip();
+    const toeGrad = ctx.createRadialGradient(-6 * dir, -28, 4, 0, -10, 58);
+    toeGrad.addColorStop(0, "rgba(255,255,255,0.30)");
+    toeGrad.addColorStop(0.58, "rgba(255,255,255,0)");
+    toeGrad.addColorStop(1, "rgba(0,0,0,0.30)");
+    ctx.fillStyle = toeGrad;
+    ctx.fillRect(-35, -60, 70, 120);
+    ctx.restore();
+
+    traceSole();
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = shiftHex(color, -36);
+    ctx.stroke();
+
+    if (isSandal) {
+      ctx.fillStyle = shiftHex(color, -18);
+      ctx.fillRect(-17, -22, 34, 11);
+      ctx.fillRect(-17, 6, 34, 11);
+    } else {
+      // Внутрішній комір взуття
+      ctx.beginPath();
+      ctx.ellipse(0, 24, 11, 18, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#181C22";
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = shiftHex(color, -24);
+      ctx.stroke();
+
+      // Язичок і перехресна шнурівка з металевими люверсами
+      if (!["classic", "business", "oldmoney", "romantic", "starboy"].includes(style)) {
+        ctx.fillStyle = shiftHex(color, -12);
+        ctx.beginPath();
+        ctx.roundRect(-8.5, -23, 17, 31, 5);
+        ctx.fill();
+
+        for (let ly = -17; ly <= 4; ly += 6.5) {
+          ctx.fillStyle = "#CBD5E1";
+          ctx.beginPath();
+          ctx.arc(-9.5, ly, 1.5, 0, Math.PI * 2);
+          ctx.arc(9.5, ly, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = ["rock", "opium", "techwear"].includes(style) ? "#334155" : "#FFFFFF";
+          ctx.lineWidth = 2.1;
+          ctx.beginPath();
+          ctx.moveTo(-9, ly);
+          ctx.lineTo(9, ly + 2.5);
+          ctx.stroke();
+        }
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(-15, -24);
+        ctx.quadraticCurveTo(0, -28, 15, -24);
+        ctx.strokeStyle = shiftHex(color, -38);
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    ctx.restore();
+  });
+
+  ctx.restore();
+}
+
+// 5. Реалістичні аксесуари (бейсболка / шапка біні / окуляри в масивній оправі / сумка крос-боді / парасоля)
+function drawAccessories(ctx, x, y, scale, accColor, lv, cond, wind, style, seed) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+
+  const hasBeanie = lv === 0 || (lv === 1 && ["drip", "street", "outdoor", "casual", "sport", "opium"].includes(style));
+  const hasCap = !hasBeanie && ((cond === "sun" && lv >= 2) || wind.includes("uv") || ["drip", "cleangirl", "preppy", "athleisure", "gorpcore"].includes(style));
+
+  if (hasBeanie) {
+    ctx.save();
+    ctx.translate(-36, -38);
+    ctx.rotate(-0.18);
+    const traceBeanie = () => {
+      ctx.beginPath();
+      ctx.arc(0, 0, 30, Math.PI, 0);
+      ctx.lineTo(30, 15);
+      ctx.lineTo(-30, 15);
+      ctx.closePath();
+    };
+    fillWithRealisticShadow(ctx, getFabricPattern(ctx, "knit", accColor, seed + 51), traceBeanie);
+    ctx.fillStyle = shiftHex(accColor, -14);
+    ctx.beginPath();
+    ctx.roundRect(-31, 3, 62, 14, 4);
+    ctx.fill();
+    ctx.strokeStyle = shiftHex(accColor, -32);
+    ctx.stroke();
+    ctx.restore();
+  } else if (hasCap) {
+    ctx.save();
+    ctx.translate(-36, -36);
+    ctx.rotate(-0.2);
+    const traceCap = () => {
+      ctx.beginPath();
+      ctx.arc(0, 0, 26, 0, Math.PI * 2);
+    };
+    fillWithRealisticShadow(ctx, accColor, traceCap);
+    ctx.strokeStyle = shiftHex(accColor, -24);
+    ctx.lineWidth = 1;
+    for (let a = 0; a < 6; a++) {
+      const ang = (a * Math.PI) / 3;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ang) * 26, Math.sin(ang) * 26); ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.ellipse(0, 23, 24, 13, 0, 0, Math.PI);
+    ctx.fillStyle = shiftHex(accColor, -18);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Сонцезахисні окуляри з градієнтними лінзами та відблисками
+  ctx.save();
+  ctx.translate(34, -28);
+  ctx.rotate(0.24);
+  const frameCol = style === "oldmoney" || style === "vintage" ? "#8C6239" : "#181C22";
+  ctx.shadowColor = "rgba(0,0,0,0.26)";
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 5;
+  ctx.fillStyle = "#11151C";
+  ctx.strokeStyle = frameCol;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(-25, -9, 21, 15, 5);
+  ctx.roundRect(4, -9, 21, 15, 5);
+  ctx.fill();
+  ctx.stroke();
+  ctx.shadowColor = "transparent";
+
+  ctx.strokeStyle = "rgba(255,255,255,0.38)";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(-20, -5); ctx.lineTo(-13, 2);
+  ctx.moveTo(9, -5); ctx.lineTo(16, 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = frameCol;
+  ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(-4, -4); ctx.lineTo(4, -4); ctx.stroke();
+  ctx.restore();
+
+  // Парасоля при дощі АБО об'ємна сумка крос-боді / шкіряна сумка
+  if (cond === "rain") {
+    ctx.save();
+    ctx.translate(0, 36);
+    ctx.rotate(-0.34);
+    const traceUmb = () => {
+      ctx.beginPath();
+      ctx.moveTo(-58, -7);
+      ctx.lineTo(48, -3);
+      ctx.lineTo(48, 3);
+      ctx.lineTo(-58, 7);
+      ctx.closePath();
+    };
+    fillWithRealisticShadow(ctx, "#22424F", traceUmb);
+    ctx.fillStyle = "#162B34";
+    ctx.fillRect(-10, -7, 8, 14);
+    ctx.fillStyle = "#CBD5E1";
+    ctx.fillRect(48, -1.5, 16, 3);
+    ctx.beginPath();
+    ctx.arc(-60, 5, 9, Math.PI * 0.5, Math.PI * 1.6);
+    ctx.strokeStyle = "#6B4423";
+    ctx.lineWidth = 4.5;
+    ctx.stroke();
+    ctx.restore();
+  } else {
+    ctx.save();
+    ctx.translate(4, 42);
+    ctx.rotate(0.12);
+    const bagPat = ["drip", "gorpcore", "techwear", "street"].includes(style) ? "ripstop" : "leather";
+    const traceBag = () => {
+      ctx.beginPath();
+      ctx.roundRect(-36, -24, 72, 48, 11);
+    };
+    fillWithRealisticShadow(ctx, getFabricPattern(ctx, bagPat, accColor, seed + 71), traceBag);
+    traceBag();
+    ctx.strokeStyle = shiftHex(accColor, -30);
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-36, -24);
+    ctx.lineTo(36, -24);
+    ctx.lineTo(36, -4);
+    ctx.quadraticCurveTo(0, 10, -36, -4);
+    ctx.closePath();
+    ctx.shadowColor = "rgba(0,0,0,0.24)";
+    ctx.shadowBlur = 5;
+    ctx.shadowOffsetY = 3;
+    ctx.fillStyle = shiftHex(accColor, -8);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = bagPat === "ripstop" ? "#CBD5E1" : "#D4AF37";
+    ctx.beginPath();
+    ctx.roundRect(-5, -1, 10, 9, 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(0, -24, 17, Math.PI, 0);
+    ctx.strokeStyle = shiftHex(accColor, -24);
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+function drawWeatherEffects(ctx, w, h, cond, lv, rng) {
+  ctx.save();
+  if (cond === "rain") {
+    for (let i = 0; i < 42; i++) {
+      const rx = rng() * w;
+      const ry = rng() * h;
+      const rad = 1.6 + rng() * 2.8;
+      ctx.beginPath();
+      ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(180, 218, 248, 0.45)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(rx - rad * 0.3, ry - rad * 0.3, rad * 0.35, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.fill();
+    }
+  } else if (cond === "snow" || lv === 0) {
+    const frost = ctx.createRadialGradient(w / 2, h / 2, w * 0.34, w / 2, h / 2, w * 0.72);
+    frost.addColorStop(0, "rgba(235, 246, 255, 0)");
+    frost.addColorStop(1, "rgba(220, 238, 255, 0.36)");
+    ctx.fillStyle = frost;
+    ctx.fillRect(0, 0, w, h);
+  }
+  ctx.restore();
+}
+
+function renderFlatLayCanvas(canvas, options) {
+  const { style, lv, cond, wind, fit, seed, isMini } = options;
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width;
+  const h = canvas.height;
+  const rng = makeRng(hashStr(`${style}_${lv}_${cond}_${fit}_${seed}`));
+
+  const prof = STYLE_PROFILES[style] || STYLE_PROFILES.drip;
+  const toneShift = ((seed - 1) % 5 - 2) * 7;
+
+  const cOuter = shiftHex(prof.palette.outer, toneShift);
+  const cTop = shiftHex(prof.palette.top, -toneShift);
+  const cBottom = shiftHex(prof.palette.bottom, toneShift);
+  const cShoes = shiftHex(prof.palette.shoes, 0);
+  const cAcc = shiftHex(prof.palette.acc, toneShift);
+
+  ctx.clearRect(0, 0, w, h);
+  drawSurface(ctx, w, h, prof.surface, cond, lv, rng);
+
+  const jx = (amt) => (rng() - 0.5) * amt;
+  const ja = (amt) => (rng() - 0.5) * amt;
+
+  const sx = w / 640;
+  const sy = h / 800;
+
+  ctx.save();
+  ctx.scale(sx, sy);
+
+  // 1. Базовий верх
+  ctx.save();
+  ctx.translate(185 + jx(16), 210 + jx(14));
+  ctx.rotate(-0.06 + ja(0.08));
+  drawTopGarment(ctx, 0, 0, lv === 3 ? 1.15 : 0.96, cTop, prof.patterns.top, lv, style, fit, seed);
+  ctx.restore();
+
+  // 2. Верхній шар або великі аксесуари у спеку
+  if (lv < 3) {
+    ctx.save();
+    ctx.translate(442 + jx(16), 225 + jx(14));
+    ctx.rotate(0.05 + ja(0.08));
+    drawOuterGarment(ctx, 0, 0, 0.96, cOuter, prof.patterns.outer, lv, style, fit, seed);
+    ctx.restore();
+  } else {
+    ctx.save();
+    ctx.translate(455 + jx(14), 215 + jx(14));
+    ctx.rotate(0.06 + ja(0.08));
+    drawAccessories(ctx, 0, 0, 1.32, cAcc, lv, cond, wind, style, seed);
+    ctx.restore();
+  }
+
+  // 3. Низ
+  ctx.save();
+  ctx.translate(205 + jx(18), 555 + jx(14));
+  ctx.rotate(-0.04 + ja(0.07));
+  drawBottomGarment(ctx, 0, 0, 1.02, cBottom, prof.patterns.bottom, lv, style, fit, seed);
+  ctx.restore();
+
+  // 4. Взуття
+  ctx.save();
+  ctx.translate(455 + jx(16), 630 + jx(14));
+  ctx.rotate(0.06 + ja(0.09));
+  drawShoesPair(ctx, 0, 0, 1.12, cShoes, prof.patterns.shoes, lv, style, seed);
+  ctx.restore();
+
+  // 5. Аксесуари при lv < 3
+  if (lv < 3) {
+    ctx.save();
+    ctx.translate(455 + jx(14), 455 + jx(12));
+    ctx.rotate(-0.04 + ja(0.08));
+    drawAccessories(ctx, 0, 0, 1.04, cAcc, lv, cond, wind, style, seed);
+    ctx.restore();
+  }
+
+  if (!isMini) {
+    ctx.save();
+    ctx.fillStyle = "rgba(23, 32, 43, 0.44)";
+    ctx.font = "700 13px Manrope, sans-serif";
+    ctx.fillText(`${INFO[style][0].toUpperCase()} · ${LV[lv].n.toUpperCase()}`, 26, 774);
+    ctx.restore();
+  }
+
+  ctx.restore();
+  drawWeatherEffects(ctx, w, h, cond, lv, rng);
+}
+
+function renderStyleCards(lv) {
+  const host = $("style");
+  host.innerHTML = "";
+  OPT.style.forEach(([val, name]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "scard";
+    b.dataset.v = val;
+    b.setAttribute("aria-pressed", st.style === val);
+
+    const wrap = document.createElement("span");
+    wrap.className = "mini-wrap";
+    const cvs = document.createElement("canvas");
+    cvs.width = 256;
+    cvs.height = 192;
+    wrap.appendChild(cvs);
+
+    const title = document.createElement("b");
+    title.textContent = name;
+    const desc = document.createElement("span");
+    desc.textContent = INFO[val][1];
+
+    b.append(wrap, title, desc);
+    b.onclick = () => {
+      st.style = val;
+      render();
+    };
+    host.appendChild(b);
+
+    renderFlatLayCanvas(cvs, {
+      style: val,
+      lv,
+      cond: st.cond,
+      wind: st.wind,
+      fit: st.fit,
+      seed: 1,
+      isMini: true
+    });
+  });
+}
+
+function makeChips(id, key) {
+  const host = $(id);
+  OPT[key].forEach(([val, label]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.dataset.v = val;
+    b.textContent = label;
+    b.onclick = () => {
+      if (MULTI[key]) {
+        const i = st[key].indexOf(val);
+        i < 0 ? st[key].push(val) : st[key].splice(i, 1);
+      } else {
+        st[key] = val;
+      }
+      render();
+    };
+    host.appendChild(b);
+  });
+}
+
+
+/* ============================================================================
+   ФОТОРЕАЛІСТИЧНА ГЕНЕРАЦІЯ FLAT LAY ЧЕРЕЗ ШІ (З МИТТЄВИМ FALLBACK НА CANVAS)
+   ============================================================================ */
+const STYLE_EN = {
+  drip: ["oversized glossy puffer jacket", "heavyweight boxy hoodie", "baggy stacked blue denim jeans", "chunky retro basketball sneakers", "urban streetwear aesthetic"],
+  gorpcore: ["technical waterproof shell jacket", "quarter-zip fleece pullover", "ripstop parachute cargo pants", "trail running Gore-Tex sneakers", "outdoor gorpcore aesthetic"],
+  opium: ["oversized black leather biker jacket", "distressed black knit sweater", "wide-leg black cargo jeans", "chunky platform black leather boots", "dark avant-garde aesthetic"],
+  techwear: ["matte black tactical parka with straps", "technical utility sweatshirt", "articulated black cargo trousers", "futuristic high-top sneakers", "cyberpunk techwear aesthetic"],
+  starboy: ["tailored black wool overcoat", "fitted black turtleneck sweater", "slim straight black trousers", "sleek black leather Chelsea boots", "luxury evening aesthetic"],
+  cleangirl: ["cream wool wrap coat", "ivory ribbed cashmere sweater", "light wash straight leg jeans", "clean white minimalist leather sneakers", "scandinavian clean aesthetic"],
+  casual: ["navy bomber jacket", "soft heather grey hoodie", "classic straight blue jeans", "white leather low-top sneakers", "everyday casual aesthetic"],
+  street: ["oversized dark puffer jacket", "olive oversized sweatshirt", "wide-leg charcoal cargo pants", "chunky skate sneakers", "modern streetwear aesthetic"],
+  oldmoney: ["camel wool tailored coat", "cream fine-knit cashmere polo", "beige pleated linen trousers", "brown suede loafers", "quiet luxury old money aesthetic"],
+  y2k: ["cropped metallic puffer jacket", "fitted graphic baby tee", "low-rise baggy vintage jeans", "chunky platform sneakers", "retro 2000s Y2K aesthetic"],
+  minimal: ["minimalist beige wool coat", "crisp white cotton t-shirt", "tailored black straight trousers", "minimalist white leather sneakers", "monochrome minimal aesthetic"],
+  sport: ["cobalt blue windbreaker jacket", "breathable athletic jersey top", "tapered black jogger sweatpants", "modern running sneakers", "athletic sportswear aesthetic"],
+  classic: ["camel trench coat", "crisp light blue button-down shirt", "dark navy tailored wool trousers", "polished brown leather derby shoes", "timeless classic menswear aesthetic"],
+  smart: ["navy tailored blazer", "knitted polo shirt", "sand beige chino trousers", "suede desert boots", "smart casual aesthetic"],
+  outdoor: ["forest green 3-layer hardshell jacket", "warm terracotta fleece jacket", "durable trekking pants", "rugged hiking boots", "mountain outdoor aesthetic"],
+  vintage: ["distressed brown leather jacket", "retro plaid flannel shirt", "vintage washed straight jeans", "retro suede sneakers", "70s 90s vintage aesthetic"],
+  business: ["charcoal tailored suit jacket", "crisp white dress shirt", "tailored dark grey dress trousers", "black leather oxford dress shoes", "executive business aesthetic"],
+  athleisure: ["stone grey zip-up hoodie", "soft cotton crewneck sweatshirt", "dark grey athletic leggings", "clean white lifestyle sneakers", "modern athleisure aesthetic"],
+  boho: ["tan suede fringe jacket", "embroidered cream linen blouse", "flowy maxi skirt", "brown suede ankle boots", "bohemian natural aesthetic"],
+  preppy: ["navy varsity wool coat", "oxford shirt with V-neck sweater", "khaki chino trousers", "leather boat shoes", "ivy league preppy aesthetic"],
+  rock: ["black leather moto jacket", "vintage band graphic t-shirt", "slim black ripped jeans", "black leather combat boots", "edgy rock aesthetic"],
+  romantic: ["blush pink wool coat", "silk blouse", "pleated midi skirt", "delicate ballet flats", "soft romantic aesthetic"]
+};
+
+const SURFACE_EN = {
+  concrete: "light grey studio microcement floor",
+  slate: "matte dark slate stone surface",
+  wood: "warm natural oak wood floor",
+  linen: "textured cream linen fabric background",
+  paper: "clean off-white seamless studio backdrop"
+};
+
+function buildAiPrompt(s, lv) {
+  const items = STYLE_EN[s.style] || STYLE_EN.casual;
+  const prof = STYLE_PROFILES[s.style] || STYLE_PROFILES.casual;
+  const surface = SURFACE_EN[prof.surface] || SURFACE_EN.concrete;
+
+  const picked = [];
+  if (lv < 3) picked.push(items[0]); // outer
+  picked.push(items[1]); // top
+  picked.push(lv === 3 ? items[2].replace(/jeans|trousers|pants/gi, "shorts") : items[2]); // bottom
+  picked.push(lv === 3 && !["sport", "classic", "business"].includes(s.style) ? "minimalist leather sandals" : items[3]); // shoes
+
+  if (lv === 0) picked.push("knitted beanie hat");
+  else if (s.cond === "rain") picked.push("sleek compact umbrella");
+  else picked.push("sunglasses and crossbody bag");
+
+  const weatherNote = s.cond === "rain" ? "moody overcast daylight" : s.cond === "snow" ? "crisp winter studio daylight" : "soft diffused natural studio lighting";
+  return `flat lay photography shot directly from 90 degrees above, overhead view of ${picked.join(", ")}, neatly arranged outfit grid on ${surface}, realistic fabric folds, crisp seams and stitching, ${weatherNote}, editorial fashion lookbook product shot, photorealistic, 8k, no humans, no mannequins, no text, no watermarks`;
+}
+
+// Фото завантажується напряму через <img>, а не fetch().
+// Так браузеру не заважають CORS-обмеження, а зображення починає
+// відображатися одразу після отримання від сервісу.
+let lastAiUrl = "";
+let aiRequestId = 0;
+const aiImageCache = new Map();
+
+function updateAiPhoto(s, lv) {
+  const img = $("aiPhoto");
+  const loader = $("aiLoader");
+  const meta = $("figMeta");
+  if (!img || !loader || !meta) return;
+
+  const prompt = buildAiPrompt(s, lv);
+  const seedVal = hashStr(`${s.style}_${lv}_${s.cond}_${s.fit}_${s.seed}`) % 999999;
+  const encodedPrompt = encodeURIComponent(prompt);
+
+  // Запит іде на локальний сервер. Секретний ключ Pollinations
+  // зберігається тільки в змінній середовища Python, не в HTML.
+  const urls = [
+    `/api/image?prompt=${encodedPrompt}&seed=${seedVal}`
+  ];
+
+  const requestId = ++aiRequestId;
+  const cacheKey = `${s.style}_${lv}_${s.cond}_${s.fit}_${s.seed}`;
+
+  if (aiImageCache.has(cacheKey)) {
+    img.src = aiImageCache.get(cacheKey);
+    img.classList.add("loaded");
+    loader.classList.remove("active");
+    meta.textContent = `Реалістичне фото · Варіант #${s.seed}`;
+    return;
+  }
+
+  lastAiUrl = urls[0];
+  loader.classList.add("active");
+  meta.textContent = `Завантажуємо реалістичне фото · Варіант #${s.seed}`;
+
+  let attempt = 0;
+  const tryNext = () => {
+    if (requestId !== aiRequestId) return;
+
+    if (attempt >= urls.length) {
+      loader.classList.remove("active");
+      meta.textContent = "Фото тимчасово недоступне — показано схему образу";
+      if (!img.classList.contains("loaded")) img.removeAttribute("src");
+      return;
+    }
+
+    const currentUrl = urls[attempt++];
+    lastAiUrl = currentUrl;
+
+    // Обробники встановлюємо до зміни src, щоб не пропустити швидке завантаження.
+    img.onload = () => {
+      if (requestId !== aiRequestId) return;
+      img.classList.add("loaded");
+      loader.classList.remove("active");
+      meta.textContent = `Реалістичне фото · Варіант #${s.seed}`;
+      aiImageCache.set(cacheKey, currentUrl);
+    };
+
+    img.onerror = () => {
+      if (requestId !== aiRequestId) return;
+      tryNext();
+    };
+
+    img.src = currentUrl;
+  };
+
+  tryNext();
+}
+
+let lastMiniKey = "";
+function render() {
+  const { f, lv, items, notes } = buildLook(st);
+  document.documentElement.style.setProperty("--lv", LV[lv].c);
+
+  $("tv").textContent = st.t;
+  $("t").value = st.t;
+  $("tl").textContent = LV[levelOf(st.t)].n;
+  $("fv").textContent = f + "°C";
+  $("ht").textContent = f + "°C";
+  $("fl").textContent = `${LV[lv].n} · ${INFO[st.style][0]}`;
+  $("figMeta").textContent = `Studio Flat Lay · Варіант #${st.seed}`;
+
+  const miniKey = `${lv}_${st.cond}_${st.fit}`;
+  if (miniKey !== lastMiniKey) {
+    renderStyleCards(lv);
+    lastMiniKey = miniKey;
+  } else {
+    $("style").querySelectorAll(".scard").forEach(b => {
+      b.setAttribute("aria-pressed", b.dataset.v === st.style);
+    });
+  }
+
+  Object.keys(OPT).forEach(k => {
+    if (k === "style") return;
+    $(k).querySelectorAll(".chip").forEach(b => {
+      const on = MULTI[k] ? st[k].includes(b.dataset.v) : st[k] === b.dataset.v;
+      b.setAttribute("aria-pressed", on);
+    });
+  });
+
+  renderFlatLayCanvas($("flatlay"), {
+    style: st.style,
+    lv,
+    cond: st.cond,
+    wind: st.wind,
+    fit: st.fit,
+    seed: st.seed,
+    isMini: false
+  });
+  updateAiPhoto(st, lv);
+
+  const out = $("out");
+  out.innerHTML = "";
+  items.forEach(([ic, k, v]) => {
+    const row = document.createElement("div");
+    row.className = "item";
+    row.innerHTML = `<span class="ic" aria-hidden="true">${ICONS[ic]}</span>`;
+    const dt = document.createElement("dt");
+    dt.textContent = k;
+    const dd = document.createElement("dd");
+    dd.textContent = v;
+    row.append(dt, dd);
+    out.appendChild(row);
+  });
+
+  const ul = $("notes");
+  ul.innerHTML = "";
+  notes.forEach(n => {
+    const li = document.createElement("li");
+    li.textContent = n;
+    ul.appendChild(li);
+  });
+}
+
+/* ============================================================================
+   ЗБЕРЕЖЕНІ ОБРАЗИ (СПИСОК + МОДАЛЬНЕ ВІКНО + ЗАСТОСУВАННЯ ОБРАЗУ)
+   ============================================================================ */
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(K) || "[]");
+    return Array.isArray(a) ? a.filter(x => x && typeof x.txt === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function deleteSavedAt(idx) {
+  const next = loadSaved();
+  next.splice(idx, 1);
+  localStorage.setItem(K, JSON.stringify(next));
+  drawSaved();
+}
+
+function applySavedState(item) {
+  if (item.state && typeof item.state === "object") {
+    st = { ...DEF, ...item.state };
+    render();
+    $("msg").textContent = `Застосовано збережений образ: ${item.h}.`;
+  }
+}
+
+function drawSaved() {
+  const list = loadSaved();
+  $("savedCount").textContent = list.length;
+  $("savedCount2").textContent = list.length;
+  $("savedBox").hidden = !list.length;
+
+  const ul = $("saved");
+  ul.innerHTML = "";
+  list.forEach((x, i) => {
+    const li = document.createElement("li");
+    const box = document.createElement("div");
+    box.className = "s-info";
+    box.title = "Натисніть, щоб завантажити цей образ";
+    const b = document.createElement("b");
+    b.textContent = x.h;
+    const sp = document.createElement("span");
+    sp.textContent = " — " + x.txt;
+    box.append(b, sp);
+    box.onclick = () => applySavedState(x);
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "x";
+    del.textContent = "×";
+    del.setAttribute("aria-label", "Видалити образ");
+    del.onclick = () => deleteSavedAt(i);
+    li.append(box, del);
+    ul.appendChild(li);
+  });
+
+  const mList = $("modalList");
+  mList.innerHTML = "";
+  if (!list.length) {
+    const emp = document.createElement("div");
+    emp.className = "modal-empty";
+    emp.textContent = "Поки що немає збережених образів. Натисніть «Зберегти образ» під розкладкою, щоб додати перший.";
+    mList.appendChild(emp);
+  } else {
+    list.forEach((x, i) => {
+      const card = document.createElement("div");
+      card.className = "saved-card";
+      const info = document.createElement("div");
+      const title = document.createElement("b");
+      title.textContent = x.h;
+      const desc = document.createElement("p");
+      desc.textContent = x.txt;
+      info.append(title, desc);
+
+      const btns = document.createElement("div");
+      btns.className = "saved-card-btns";
+      if (x.state) {
+        const app = document.createElement("button");
+        app.type = "button";
+        app.className = "apply-btn";
+        app.textContent = "Одягнути";
+        app.onclick = () => {
+          applySavedState(x);
+          $("savedModal").hidden = true;
+        };
+        btns.appendChild(app);
+      }
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "x";
+      del.textContent = "×";
+      del.setAttribute("aria-label", "Видалити");
+      del.onclick = () => deleteSavedAt(i);
+      btns.appendChild(del);
+
+      card.append(info, btns);
+      mList.appendChild(card);
+    });
+  }
+}
+
+$("openSavedBtn").onclick = () => {
+  drawSaved();
+  $("savedModal").hidden = false;
+};
+$("openSavedBtn2").onclick = () => {
+  drawSaved();
+  $("savedModal").hidden = false;
+};
+$("closeModalBtn").onclick = () => {
+  $("savedModal").hidden = true;
+};
+$("savedModal").onclick = e => {
+  if (e.target === $("savedModal")) $("savedModal").hidden = true;
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("savedModal").hidden) $("savedModal").hidden = true;
+});
+
+/* ============================================================================
+   НАДІЙНИЙ ПОШУК МІСТА + ЖИВІ ПІДКАЗКИ (AUTOCOMPLETE)
+   ============================================================================ */
+const POPULAR_CITIES = [
+  { name: "Київ", country: "Україна", admin1: "Київ", latitude: 50.4501, longitude: 30.5234 },
+  { name: "Львів", country: "Україна", admin1: "Львівська область", latitude: 49.8397, longitude: 24.0297 },
+  { name: "Одеса", country: "Україна", admin1: "Одеська область", latitude: 46.4825, longitude: 30.7233 },
+  { name: "Харків", country: "Україна", admin1: "Харківська область", latitude: 49.9935, longitude: 36.2304 },
+  { name: "Дніпро", country: "Україна", admin1: "Дніпропетровська область", latitude: 48.4647, longitude: 35.0462 },
+  { name: "Вінниця", country: "Україна", admin1: "Вінницька область", latitude: 49.2331, longitude: 28.4682 },
+  { name: "Полтава", country: "Україна", admin1: "Полтавська область", latitude: 49.5883, longitude: 34.5514 },
+  { name: "Івано-Франківськ", country: "Україна", admin1: "Івано-Франківська область", latitude: 48.9226, longitude: 24.7111 },
+  { name: "Чернівці", country: "Україна", admin1: "Чернівецька область", latitude: 48.2921, longitude: 25.9358 },
+  { name: "Запоріжжя", country: "Україна", admin1: "Запорізька область", latitude: 47.8388, longitude: 35.1396 },
+  { name: "Тернопіль", country: "Україна", admin1: "Тернопільська область", latitude: 49.5535, longitude: 25.5948 },
+  { name: "Луцьк", country: "Україна", admin1: "Волинська область", latitude: 50.7472, longitude: 25.3254 },
+  { name: "Рівне", country: "Україна", admin1: "Рівненська область", latitude: 50.6199, longitude: 26.2516 },
+  { name: "Ужгород", country: "Україна", admin1: "Закарпатська область", latitude: 48.6208, longitude: 22.2879 },
+  { name: "Варшава", country: "Польща", admin1: "Мазовецьке воєводство", latitude: 52.2297, longitude: 21.0122 },
+  { name: "Краків", country: "Польща", admin1: "Малопольське воєводство", latitude: 50.0647, longitude: 19.9450 },
+  { name: "Берлін", country: "Німеччина", admin1: "Берлін", latitude: 52.5200, longitude: 13.4050 },
+  { name: "Прага", country: "Чехія", admin1: "Прага", latitude: 50.0755, longitude: 14.4378 },
+  { name: "Відень", country: "Австрія", admin1: "Відень", latitude: 48.2082, longitude: 16.3738 },
+  { name: "Париж", country: "Франція", admin1: "Іль-де-Франс", latitude: 48.8566, longitude: 2.3522 },
+  { name: "Лондон", country: "Велика Британія", admin1: "Англія", latitude: 51.5072, longitude: -0.1276 },
+  { name: "Стамбул", country: "Туреччина", admin1: "Стамбул", latitude: 41.0082, longitude: 28.9784 },
+  { name: "Нью-Йорк", country: "США", admin1: "Нью-Йорк", latitude: 40.7128, longitude: -74.0060 },
+  { name: "Токіо", country: "Японія", admin1: "Токіо", latitude: 35.6762, longitude: 139.6503 }
+];
+
+function wmoToCond(code) {
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return "snow";
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(code)) return "rain";
+  if ([0, 1].includes(code)) return "sun";
+  return "cloud";
+}
+
+function applyWeather(lat, lon, label) {
+  $("msg").textContent = `Завантажуємо погоду для: ${label}…`;
+  const fc = $("fc");
+  fc.hidden = true;
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=auto`)
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(d => {
+      const c = d.current;
+      st.t = Math.max(-25, Math.min(38, Math.round(c.temperature_2m)));
+      st.cond = wmoToCond(c.weather_code);
+      const hasWind = c.wind_speed_10m >= 25;
+      const hasUv = st.cond === "sun" && st.t >= 22;
+      st.wind = [...(hasWind ? ["wind"] : []), ...(hasUv ? ["uv"] : [])];
+      render();
+      $("msg").textContent = `${label}: ${st.t}°C, вітер ${Math.round(c.wind_speed_10m)} км/год.`;
+
+      if (d.daily) {
+        fc.innerHTML = "";
+        d.daily.time.forEach((day, i) => {
+          const tmax = Math.round(d.daily.temperature_2m_max[i]);
+          const tmin = Math.round(d.daily.temperature_2m_min[i]);
+          const w = wmoToCond(d.daily.weather_code[i]);
+          const ico = { sun: "☀️", cloud: "☁️", rain: "🌧", snow: "❄️" }[w];
+          const b = document.createElement("button");
+          b.type = "button";
+          const dt = new Date(day + "T12:00:00");
+          const dn = i === 0 ? "Сьогодні" : dt.toLocaleDateString("uk-UA", { weekday: "short", day: "numeric" });
+          b.innerHTML = `<span>${dn} ${ico}</span><b>${tmax}°</b><span>вночі ${tmin}°</span>`;
+          b.onclick = () => {
+            st.t = Math.max(-25, Math.min(38, tmax));
+            st.cond = w;
+            render();
+            $("msg").textContent = `${label} (${dn}): ${tmax}°C.`;
+          };
+          fc.appendChild(b);
+        });
+        fc.hidden = false;
+      }
+    })
+    .catch(() => {
+      $("msg").textContent = "Не вдалося отримати прогноз погоди. Перевірте інтернет-з'єднання.";
+    });
+}
+
+async function queryCities(rawQuery) {
+  const q = rawQuery.trim();
+  if (!q) return [];
+  const low = q.toLowerCase();
+
+  const localMatches = POPULAR_CITIES.filter(c => c.name.toLowerCase().startsWith(low));
+
+  try {
+    const [resUk, resEn] = await Promise.allSettled([
+      fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=uk&format=json`).then(r => r.ok ? r.json() : null),
+      fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=4&format=json`).then(r => r.ok ? r.json() : null)
+    ]);
+
+    const combined = [...localMatches];
+    const seen = new Set(combined.map(x => `${x.name.toLowerCase()}_${Math.round(x.latitude)}`));
+
+    [resUk, resEn].forEach(r => {
+      if (r.status === "fulfilled" && r.value && Array.isArray(r.value.results)) {
+        r.value.results.forEach(item => {
+          const key = `${item.name.toLowerCase()}_${Math.round(item.latitude)}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            combined.push({
+              name: item.name,
+              country: item.country || "",
+              admin1: item.admin1 || "",
+              latitude: item.latitude,
+              longitude: item.longitude
+            });
+          }
+        });
+      }
+    });
+
+    if (combined.length > 0) return combined.slice(0, 7);
+
+    const nom = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=5&accept-language=uk`).then(r => r.ok ? r.json() : []);
+    return nom.map(n => {
+      const parts = (n.display_name || "").split(",").map(s => s.trim());
+      return {
+        name: parts[0] || q,
+        admin1: parts[1] || "",
+        country: parts[parts.length - 1] || "",
+        latitude: parseFloat(n.lat),
+        longitude: parseFloat(n.lon)
+      };
+    });
+  } catch {
+    return localMatches.slice(0, 6);
+  }
+}
+
+let ddItems = [];
+let ddActive = -1;
+let suggestTimer = null;
+
+function hideCityDropdown() {
+  $("cityDd").hidden = true;
+  ddActive = -1;
+}
+
+function selectCityItem(item) {
+  const label = `${item.name}${item.country ? ", " + item.country : ""}`;
+  $("city").value = item.name;
+  hideCityDropdown();
+  applyWeather(item.latitude, item.longitude, label);
+}
+
+function renderCityDropdown(items) {
+  const dd = $("cityDd");
+  ddItems = items;
+  ddActive = -1;
+  if (!items.length) {
+    dd.hidden = true;
+    return;
+  }
+  dd.innerHTML = "";
+  items.forEach(item => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "option";
+    const b = document.createElement("b");
+    b.textContent = item.name;
+    const sub = document.createElement("span");
+    sub.textContent = [item.admin1, item.country].filter(Boolean).join(", ");
+    btn.append(b, sub);
+    btn.onmousedown = e => {
+      e.preventDefault();
+      selectCityItem(item);
+    };
+    dd.appendChild(btn);
+  });
+  dd.hidden = false;
+}
+
+$("city").addEventListener("input", e => {
+  const val = e.target.value.trim();
+  clearTimeout(suggestTimer);
+  if (val.length < 2) {
+    hideCityDropdown();
+    return;
+  }
+  const fastLocal = POPULAR_CITIES.filter(c => c.name.toLowerCase().startsWith(val.toLowerCase()));
+  if (fastLocal.length) renderCityDropdown(fastLocal);
+
+  suggestTimer = setTimeout(async () => {
+    const list = await queryCities(val);
+    if ($("city").value.trim() === val) {
+      renderCityDropdown(list);
+    }
+  }, 240);
+});
+
+$("city").addEventListener("keydown", e => {
+  const dd = $("cityDd");
+  if (!dd.hidden && ddItems.length) {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      ddActive = (ddActive + 1) % ddItems.length;
+      dd.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === ddActive));
+      return;
+    }
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      ddActive = (ddActive - 1 + ddItems.length) % ddItems.length;
+      dd.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === ddActive));
+      return;
+    }
+    if (e.key === "Enter" && ddActive >= 0) {
+      e.preventDefault();
+      selectCityItem(ddItems[ddActive]);
+      return;
+    }
+    if (e.key === "Escape") {
+      hideCityDropdown();
+      return;
+    }
+  }
+  if (e.key === "Enter") {
+    e.preventDefault();
+    searchCity();
+  }
+});
+
+$("city").addEventListener("blur", () => {
+  setTimeout(hideCityDropdown, 150);
+});
+
+async function searchCity() {
+  const q = $("city").value.trim();
+  hideCityDropdown();
+  if (!q) {
+    $("msg").textContent = "Введіть назву міста (наприклад: Київ, Львів або Берлін).";
+    return;
+  }
+  $("msg").textContent = `Шукаємо місто «${q}»…`;
+  const results = await queryCities(q);
+  if (!results.length) {
+    $("msg").textContent = `Місто «${q}» не знайдено. Спробуйте обрати варіант зі списку підказок.`;
+    return;
+  }
+  selectCityItem(results[0]);
+}
+
+Object.keys(OPT).forEach(k => {
+  if (k !== "style") makeChips(k, k);
+});
+
+$("t").oninput = e => {
+  st.t = Number(e.target.value);
+  render();
+};
+
+$("reroll").onclick = () => {
+  st.seed = (st.seed % 99) + 1;
+  render();
+};
+
+$("cbtn").onclick = searchCity;
+
+$("geo").onclick = () => {
+  if (!navigator.geolocation) {
+    $("msg").textContent = "Геолокація не підтримується браузером.";
+    return;
+  }
+  $("msg").textContent = "Визначаємо координати…";
+  navigator.geolocation.getCurrentPosition(
+    p => applyWeather(p.coords.latitude, p.coords.longitude, "Ваша геолокація"),
+    () => { $("msg").textContent = "Доступ до геолокації закрито — введіть місто вручну."; },
+    { timeout: 8000 }
+  );
+};
+
+$("rnd").onclick = () => {
+  const pick = a => a[Math.floor(Math.random() * a.length)][0];
+  st = {
+    t: Math.floor(Math.random() * 64) - 25,
+    cond: pick(OPT.cond),
+    wind: Math.random() > 0.55 ? [pick(OPT.wind)] : [],
+    style: pick(OPT.style),
+    fit: pick(OPT.fit),
+    plans: [pick(OPT.plans)],
+    time: pick(OPT.time),
+    sens: pick(OPT.sens),
+    seed: Math.floor(Math.random() * 50) + 1
+  };
+  render();
+  $("msg").textContent = "Зібрано випадковий образ.";
+};
+
+$("rst").onclick = () => {
+  st = { ...DEF };
+  $("fc").hidden = true;
+  render();
+  $("msg").textContent = "Налаштування скинуто.";
+};
+
+$("save").onclick = () => {
+  const { f, items } = buildLook(st);
+  const txt = items.filter(x => x[2] !== "—").map(x => x[2]).join(", ");
+  const list = loadSaved();
+  list.unshift({
+    h: `${f}°C · ${INFO[st.style][0]}`,
+    txt,
+    state: { ...st }
+  });
+  localStorage.setItem(K, JSON.stringify(list.slice(0, 20)));
+  drawSaved();
+  $("msg").textContent = "Образ збережено! Відкрити всі можна через кнопку «Збережені образи».";
+};
+
+$("copy").onclick = () => {
+  const { f, items, notes } = buildLook(st);
+  const lines = [
+    `Образ дня (${st.t}°C, відчувається як ${f}°C · ${INFO[st.style][0]})`,
+    ...items.filter(x => x[2] !== "—").map(x => `• ${x[1]}: ${x[2]}`),
+    "",
+    ...notes.map(n => `— ${n}`)
+  ];
+  const text = lines.join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => { $("msg").textContent = "Текст образу скопійовано в буфер обміну."; })
+      .catch(() => { $("msg").textContent = "Не вдалося скопіювати автоматично."; });
+  } else {
+    $("msg").textContent = "Буфер обміну недоступний у цьому браузері.";
+  }
+};
+
+$("print").onclick = () => window.print();
+
+render();
+drawSaved();
+</script>
+</body>
+</html>
